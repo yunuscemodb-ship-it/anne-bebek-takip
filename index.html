@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anne & Bebek Takip Asistanı</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Anne & Bebek Takip</h1>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('bebek')">Bebek</button>
+            <button class="tab-btn" onclick="switchTab('anne')">Anne (Lohusa)</button>
+            <button class="tab-btn" onclick="switchTab('asi')">Aşı Takvimi</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- BEBEK SEKMESİ -->
+        <section id="bebek" class="tab-content active">
+            <div class="card">
+                <h2>Hızlı Kayıt Ekle</h2>
+                <select id="bebek-tur">
+                    <option value="Beslenme (Emzirme/Mama)">Beslenme (Emzirme/Mama)</option>
+                    <option value="Uyku">Uyku</option>
+                    <option value="Bez Değişimi">Bez Değişimi</option>
+                </select>
+                <input type="text" id="bebek-not" placeholder="Detay (Örn: Sol göğüs 15 dk, 60ml mama)">
+                <button onclick="kayitEkle('bebek')">Kaydet</button>
+            </div>
+            <div class="card">
+                <h3>Bebek Günlüğü</h3>
+                <ul id="bebek-liste"></ul>
+            </div>
+        </section>
+
+        <!-- ANNE SEKMESİ -->
+        <section id="anne" class="tab-content">
+            <div class="card">
+                <h2>Lohusa Takibi</h2>
+                <select id="anne-tur">
+                    <option value="Su Tüketimi (1 Bardak)">Su Tüketimi (+200ml)</option>
+                    <option value="Vitamin / İlaç">Vitamin / İlaç Kullanımı</option>
+                    <option value="Dinlenme / Uyku">Dinlenme / Uyku</option>
+                    <option value="Duygu Durumu">Duygu Durumu Notu</option>
+                </select>
+                <input type="text" id="anne-not" placeholder="Detay veya nasıl hissediyorsun?">
+                <button onclick="kayitEkle('anne')">Kaydet</button>
+            </div>
+            <div class="card">
+                <h3>Anne Günlüğü</h3>
+                <ul id="anne-liste"></ul>
+            </div>
+        </section>
+
+        <!-- AŞI TAKVİMİ SEKMESİ -->
+        <section id="asi" class="tab-content">
+            <div class="card">
+                <h2>T.C. Sağlık Bakanlığı Aşı Takvimi</h2>
+                <ul id="asi-liste"></ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
