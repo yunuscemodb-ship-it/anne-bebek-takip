@@ -1,147 +1,164 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0f172a">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Lohusa & Bebek Bakım Asistanı</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #0f172a;
-            --muted: #64748b;
-            --border: #e2e8f0;
-            --baby: #0284c7;
-            --baby-bg: #e0f2fe;
-            --mom: #e11d48;
-            --mom-bg: #ffe4e6;
-            --ok: #16a34a;
-            --ok-bg: #dcfce7;
-            --warn: #d97706;
-            --warn-bg: #fef3c7;
-            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anne & Bebek Takip</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--baby:#0284c7;--baby-bg:#e0f2fe;--mom:#e11d48;--mom-bg:#ffe4e6;--ok:#16a34a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:90px}
+.wrap{max-width:480px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.top h1{font-size:1.3rem;font-weight:800}
+.top p{font-size:.78rem;color:var(--muted)}
+.pill-btn{background:var(--card);border:1px solid var(--border);padding:6px 12px;border-radius:99px;font-size:.75rem;font-weight:700;cursor:pointer}
+.banner{background:var(--baby-bg);color:var(--baby);padding:11px 14px;border-radius:14px;font-size:.8rem;font-weight:600;margin-bottom:14px}
+.view{display:none}.view.active{display:block}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 8px;text-align:center}
+.box strong{display:block;font-size:1.2rem;margin:4px 0 2px}
+.box span{font-size:.7rem;color:var(--muted);font-weight:600}
+.timer{background:#0f172a;color:#fff;border-radius:18px;padding:16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.clock{font-size:1.8rem;font-weight:800}
+.tbtn{border:none;padding:9px 14px;border-radius:10px;font-weight:700;font-size:.8rem;cursor:pointer;margin-left:6px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px}
+.ctitle{font-size:.9rem;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{padding:7px 11px;border-radius:10px;border:1px solid var(--border);background:var(--bg);font-size:.78rem;font-weight:600;cursor:pointer}
+.chip.active{background:var(--baby-bg);border-color:var(--baby);color:var(--baby)}
+.chip.mom.active{background:var(--mom-bg);border-color:var(--mom);color:var(--mom)}
+.row{display:flex;gap:8px}
+input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);font-size:.85rem}
+.btn{background:var(--baby);color:#fff;border:none;padding:0 16px;border-radius:10px;font-weight:700;cursor:pointer;flex-shrink:0}
+.btn.mom{background:var(--mom)}
+.item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.item:last-child{border-bottom:none}
+.vac{display:flex;align-items:center;gap:10px;padding:11px;border-radius:12px;background:var(--bg);margin-bottom:8px;cursor:pointer}
+.vac.done{background:#dcfce7;color:#166534}
+.vac input{width:18px;height:18px}
+.nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:456px;background:#fff;border:1px solid var(--border);border-radius:18px;display:grid;grid-template-columns:repeat(4,1fr);padding:5px;box-shadow:0 10px 25px rgba(0,0,0,.1)}
+.nbtn{background:none;border:none;padding:8px 4px;border-radius:12px;font-size:.7rem;font-weight:700;color:var(--muted);cursor:pointer}
+.nbtn.active{background:var(--text);color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:18px;padding:18px;width:100%;max-width:380px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div><h1 id="btitle">Anne & Bebek</h1><p id="bage">Lohusa ve Yenidoğan Takibi</p></div>
+<button class="pill-btn" onclick="document.getElementById('pmod').classList.add('open')">⚙️ Profil</button>
+</div>
+<div class="banner" id="banner">🍼 Son beslenme kaydı bekleniyor.</div>
 
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+<div id="v-bebek" class="view active">
+<div class="grid3">
+<div class="box">🍼<strong id="c-bes">0</strong><span>Beslenme</span></div>
+<div class="box">😴<strong id="c-uyk">0</strong><span>Uyku</span></div>
+<div class="box">🧷<strong id="c-bez">0</strong><span>Bez</span></div>
+</div>
+<div class="timer">
+<div><div style="font-size:.7rem;opacity:.7">EMZİRME / UYKU SAYACI</div><div class="clock" id="clk">00:00</div></div>
+<div><button class="tbtn" style="background:#38bdf8;color:#0f172a" id="tbtn" onclick="tToggle()">Başlat</button><button class="tbtn" style="background:#22c55e;color:#fff;display:none" id="tsave" onclick="tSave()">Kaydet</button></div>
+</div>
+<div class="card">
+<div class="ctitle">Hızlı Bebek Kaydı</div>
+<div class="chips" id="bchips">
+<button class="chip active" onclick="pick('bebek','Beslenme','🍼',this)">🍼 Beslenme</button>
+<button class="chip" onclick="pick('bebek','Uyku','😴',this)">😴 Uyku</button>
+<button class="chip" onclick="pick('bebek','Bez Değişimi','🧷',this)">🧷 Bez</button>
+<button class="chip" onclick="pick('bebek','Ateş / İlaç','🌡️',this)">🌡️ İlaç/Ateş</button>
+</div>
+<div class="row"><input id="bnot" placeholder="Not (Sağ göğüs, 60ml...)"><button class="btn" onclick="add('bebek')">Ekle</button></div>
+</div>
+<div class="card"><div class="ctitle"><span>Bebek Günlüğü</span><span id="bcnt" style="color:var(--muted)">0</span></div><div id="blist"></div></div>
+</div>
 
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            padding-bottom: 100px;
-            min-height: 100vh;
-        }
+<div id="v-anne" class="view">
+<div class="card">
+<div class="ctitle"><span>💧 Günlük Su Hedefi</span><strong id="c-su" style="color:var(--baby)">0 / 12</strong></div>
+<button class="btn" style="width:100%;padding:10px" onclick="add('anne','Su Tüketimi (+250ml)','💧','1 Bardak Su')">+1 Bardak Su İçtim 💧</button>
+</div>
+<div class="card">
+<div class="ctitle">Lohusa Bakım Kaydı</div>
+<div class="chips" id="achips">
+<button class="chip mom active" onclick="pick('anne','Vitamin / İlaç','💊',this)">💊 Vitamin/İlaç</button>
+<button class="chip mom" onclick="pick('anne','Dinlenme / Uyku','🛌',this)">🛌 Dinlenme</button>
+<button class="chip mom" onclick="pick('anne','Kegel Egzersizi','🧘‍♀️',this)">🧘‍♀️ Kegel</button>
+<button class="chip mom" onclick="pick('anne','Duygu Durumu','🌸',this)">🌸 Ruh Hali</button>
+</div>
+<div class="row"><input id="anot" placeholder="Not ekle..."><button class="btn mom" onclick="add('anne')">Ekle</button></div>
+</div>
+<div class="card"><div class="ctitle"><span>Anne Günlüğü</span><span id="acnt" style="color:var(--muted)">0</span></div><div id="alist"></div></div>
+</div>
 
-        .app-shell {
-            max-width: 500px;
-            margin: 0 auto;
-            padding: 18px 16px;
-        }
+<div id="v-gelisim" class="view">
+<div class="card">
+<div class="ctitle">📏 Boy, Kilo & Baş Ölçümü</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px">
+<input type="number" step="0.01" id="gk" placeholder="Kilo (kg)">
+<input type="number" step="0.1" id="gb" placeholder="Boy (cm)">
+<input type="number" step="0.1" id="gbs" placeholder="Baş (cm)">
+</div>
+<button class="btn" style="width:100%;padding:10px" onclick="addG()">Ölçümü Kaydet</button>
+</div>
+<div class="card"><div class="ctitle">Ölçüm Geçmişi</div><div id="glist"></div></div>
+</div>
 
-        /* Üst Başlık */
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-        .top-bar h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; }
-        .top-bar p { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
-        .profile-btn {
-            background: var(--card);
-            border: 1px solid var(--border);
-            padding: 7px 12px;
-            border-radius: 99px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-        }
+<div id="v-asi" class="view">
+<div class="card"><div class="ctitle"><span>T.C. Sağlık Bakanlığı Aşı Takvimi</span><span id="astat" style="color:var(--ok)">0/7</span></div><div id="asilist"></div></div>
+</div>
+</div>
 
-        /* Durum Uyarı Bandı */
-        .alert-banner {
-            background: var(--baby-bg);
-            color: var(--baby);
-            padding: 12px 14px;
-            border-radius: 16px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .alert-banner.warn { background: var(--warn-bg); color: var(--warn); }
+<div class="modal" id="pmod">
+<div class="mbox">
+<div class="ctitle"><span>Bebek Profili</span><button onclick="document.getElementById('pmod').classList.remove('open')" style="border:none;background:none;font-size:1rem">✕</button></div>
+<input id="pname" placeholder="Bebeğin Adı" style="margin-bottom:8px">
+<input type="date" id="pdob" style="margin-bottom:10px">
+<button class="btn" style="width:100%;padding:10px;margin-bottom:8px" onclick="saveP()">Kaydet</button>
+<button class="pill-btn" style="width:100%;padding:10px" onclick="copyRep()">📋 Doktor Özeti Kopyala</button>
+</div>
+</div>
 
-        /* Sekme Görünümleri */
-        .view { display: none; animation: fadeIn 0.2s ease; }
-        .view.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+<nav class="nav">
+<button class="nbtn active" onclick="sw('bebek',this)">👶🏻<br>Bebek</button>
+<button class="nbtn" onclick="sw('anne',this)">🌸<br>Anne</button>
+<button class="nbtn" onclick="sw('gelisim',this)">📏<br>Gelişim</button>
+<button class="nbtn" onclick="sw('asi',this)">💉<br>Aşılar</button>
+</nav>
 
-        /* Özet Kartları */
-        .hero-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-        .hero-box {
-            background: var(--card);
-            border-radius: 20px;
-            padding: 14px 10px;
-            text-align: center;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-        }
-        .hero-box .icon {
-            width: 34px; height: 34px;
-            border-radius: 10px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.05rem;
-            margin-bottom: 6px;
-            background: var(--baby-bg);
-        }
-        .hero-box.mom .icon { background: var(--mom-bg); }
-        .hero-box strong { display: block; font-size: 1.15rem; font-weight: 800; }
-        .hero-box span { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
-
-        /* Kronometre Kartı */
-        .timer-card {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: white;
-            border-radius: 22px;
-            padding: 18px;
-            margin-bottom: 16px;
-            box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.3);
-        }
-        .timer-top { display: flex; justify-content: space-between; align-items: center; }
-        .timer-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
-        .t-mode {
-            background: rgba(255,255,255,0.12);
-            color: rgba(255,255,255,0.8);
-            border: none;
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-size: 0.72rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .t-mode.active { background: #38bdf8; color: #0f172a; }
-        .timer-clock { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-        .timer-actions { display: flex; gap: 8px; }
-        .t-btn {
-            border: none;
-            padding: 10px 14px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 0.8rem;
-            cursor: pointer;
-        }
-        .t-start { background: #38bdf8; color: #0f172a; }
-        .t-save { background: #22c55e; color: white; display: none; }
+<script>
+const st={bebek:{t:'Beslenme',i:'🍼'},anne:{t:'Vitamin / İlaç',i:'💊'}};
+const vacs=[{id:1,n:"Hepatit B (1. Doz)",t:"Doğumda"},{id:2,n:"Hepatit B (2. Doz)",t:"1. Ay Sonu"},{id:3,n:"BCG & DaBT-İPA-Hib & KPA",t:"2. Ay Sonu"},{id:4,n:"DaBT-İPA-Hib & KPA (2)",t:"4. Ay Sonu"},{id:5,n:"Hep B & DaBT & KPA & OPA",t:"6. Ay Sonu"},{id:6,n:"KPA Pekiştirme",t:"9. Ay Sonu"},{id:7,n:"KKK & Suçiçeği",t:"12. Ay Sonu"}];
+function sw(v,b){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.nbtn').forEach(x=>x.classList.remove('active'));document.getElementById('v-'+v).classList.add('active');b.classList.add('active')}
+function pick(c,t,i,b){document.querySelectorAll(`#${c[0]}chips .chip`).forEach(x=>x.classList.remove('active'));b.classList.add('active');st[c]={t,i}}
+function add(c,ct=null,ci=null,cn=null){const inp=document.getElementById(c[0]+'not');const t=ct||st[c].t,i=ci||st[c].i,n=cn!==null?cn:inp.value.trim(),now=new Date();const l=JSON.parse(localStorage.getItem(c))||[];l.unshift({id:Date.now(),ts:now.getTime(),t,i,n,g:now.toLocaleDateString('tr-TR'),s:now.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})});localStorage.setItem(c,JSON.stringify(l));if(cn===null)inp.value='';render()}
+function del(c,id){localStorage.setItem(c,JSON.stringify((JSON.parse(localStorage.getItem(c))||[]).filter(x=>x.id!==id)));render()}
+function render(){
+const bugun=new Date().toLocaleDateString('tr-TR');
+['bebek','anne'].forEach(c=>{const l=JSON.parse(localStorage.getItem(c))||[];document.getElementById(c[0]+'cnt').textContent=l.length;document.getElementById(c[0]+'list').innerHTML=l.length?l.slice(0,25).map(x=>`<div class="item"><div><strong>${x.i} ${x.t}</strong><div style="font-size:.74rem;color:var(--muted)">${x.s} ${x.n?'• '+x.n:''}</div></div><button onclick="del('${c}',${x.id})" style="border:none;background:none;color:#94a3b8;cursor:pointer">✕</button></div>`).join(''):'<p style="font-size:.8rem;color:var(--muted);text-align:center;padding:10px">Kayıt yok</p>'});
+const bl=JSON.parse(localStorage.getItem('bebek'))||[],al=JSON.parse(localStorage.getItem('anne'))||[];
+const lf=bl.find(x=>x.t.includes('Beslenme')||x.t.includes('Emzirme'));
+if(lf&&lf.ts){const m=Math.floor((Date.now()-lf.ts)/60000);document.getElementById('banner').textContent=`✅ Son beslenme: ${Math.floor(m/60)} sa ${m%60} dk önce (${lf.s})`}
+const bt=bl.filter(x=>x.g===bugun),at=al.filter(x=>x.g===bugun);
+document.getElementById('c-bes').textContent=bt.filter(x=>x.t.includes('Beslenme')||x.t.includes('Emzirme')).length;
+document.getElementById('c-uyk').textContent=bt.filter(x=>x.t.includes('Uyku')).length;
+document.getElementById('c-bez').textContent=bt.filter(x=>x.t.includes('Bez')).length;
+document.getElementById('c-su').textContent=`${at.filter(x=>x.t.includes('Su')).length} / 12`;
+}
+let ti=null,sec=0;
+function tToggle(){const b=document.getElementById('tbtn'),s=document.getElementById('tsave');if(ti){clearInterval(ti);ti=null;b.textContent='Devam'}else{s.style.display='inline-block';b.textContent='Duraklat';ti=setInterval(()=>{sec++;document.getElementById('clk').textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`},1000)}}
+function tSave(){clearInterval(ti);ti=null;add('bebek','Emzirme / Uyku','⏱️',`${Math.max(1,Math.round(sec/60))} dk`);sec=0;document.getElementById('clk').textContent='00:00';document.getElementById('tbtn').textContent='Başlat';document.getElementById('tsave').style.display='none'}
+function addG(){const k=document.getElementById('gk').value,b=document.getElementById('gb').value,bs=document.getElementById('gbs').value;if(!k&&!b&&!bs)return;const l=JSON.parse(localStorage.getItem('gr'))||[];l.unshift({t:new Date().toLocaleDateString('tr-TR'),k:k||'-',b:b||'-',bs:bs||'-'});localStorage.setItem('gr',JSON.stringify(l));renderG()}
+function renderG(){const l=JSON.parse(localStorage.getItem('gr'))||[];document.getElementById('glist').innerHTML=l.length?l.map(x=>`<div class="item"><div><strong>${x.k} kg • ${x.b} cm • Baş: ${x.bs} cm</strong><div style="font-size:.74rem;color:var(--muted)">${x.t}</div></div></div>`).join(''):'<p style="font-size:.8rem;color:var(--muted);text-align:center;padding:10px">Ölçüm yok</p>'}
+function renderV(){const m=JSON.parse(localStorage.getItem('asi'))||{};let c=0;document.getElementById('asilist').innerHTML=vacs.map(v=>{const d=!!m[v.id];if(d)c++;return`<label class="vac ${d?'done':''}"><input type="checkbox" ${d?'checked':''} onchange="togV(${v.id},this.checked)"><div><strong style="font-size:.84rem">${v.n}</strong><div style="font-size:.72rem;color:var(--muted)">${v.t}</div></div></label>`}).join('');document.getElementById('astat').textContent=`${c}/${vacs.length}`}
+function togV(id,v){const m=JSON.parse(localStorage.getItem('asi'))||{};m[id]=v;localStorage.setItem('asi',JSON.stringify(m));renderV()}
+function saveP(){localStorage.setItem('prof',JSON.stringify({n:document.getElementById('pname').value,d:document.getElementById('pdob').value}));loadP();document.getElementById('pmod').classList.remove('open')}
+function loadP(){const p=JSON.parse(localStorage.getItem('prof'))||{};if(p.n)document.getElementById('btitle').textContent=p.n+' Takip';if(p.d){const d=Math.max(0,Math.floor((Date.now()-new Date(p.d).getTime())/86400000));document.getElementById('bage').textContent=`${d} Günlük (${Math.floor(d/7)}. Hafta)`}}
+function copyRep(){navigator.clipboard.writeText(`Bebek Günlük Özeti (${new Date().toLocaleDateString('tr-TR')}): Beslenme: ${document.getElementById('c-bes').textContent}, Uyku: ${document.getElementById('c-uyk').textContent}, Bez: ${document.getElementById('c-bez').textContent}`).then(()=>alert('Kopyalandı!'))}
+loadP();render();renderG();renderV();
+</script>
+</body>
+</html>
