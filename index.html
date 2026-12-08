@@ -3,62 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anne & Bebek Takip Asistanı</title>
+    <title>Lohusa & Bebek Bakım Asistanı</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>Anne & Bebek Takip</h1>
-        <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('bebek')">Bebek</button>
-            <button class="tab-btn" onclick="switchTab('anne')">Anne (Lohusa)</button>
-            <button class="tab-btn" onclick="switchTab('asi')">Aşı Takvimi</button>
+        <div class="header-inner">
+            <div class="brand">
+                <span class="logo-icon">👶🏻</span>
+                <div>
+                    <h1>Anne & Bebek</h1>
+                    <p>Günlük Bakım ve Lohusa Takibi</p>
+                </div>
+            </div>
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="bebek" onclick="switchTab('bebek', this)">🍼 Bebek</button>
+                <button class="tab-btn" data-tab="anne" onclick="switchTab('anne', this)">🌸 Anne</button>
+                <button class="tab-btn" data-tab="asi" onclick="switchTab('asi', this)">💉 Aşılar</button>
+            </nav>
         </div>
     </header>
 
     <main>
         <!-- BEBEK SEKMESİ -->
         <section id="bebek" class="tab-content active">
-            <div class="card">
-                <h2>Hızlı Kayıt Ekle</h2>
-                <select id="bebek-tur">
-                    <option value="Beslenme (Emzirme/Mama)">Beslenme (Emzirme/Mama)</option>
-                    <option value="Uyku">Uyku</option>
-                    <option value="Bez Değişimi">Bez Değişimi</option>
-                </select>
-                <input type="text" id="bebek-not" placeholder="Detay (Örn: Sol göğüs 15 dk, 60ml mama)">
-                <button onclick="kayitEkle('bebek')">Kaydet</button>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">🍼</span>
+                    <div class="stat-info">
+                        <strong id="stat-beslenme">0</strong>
+                        <span>Bugün Beslenme</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">😴</span>
+                    <div class="stat-info">
+                        <strong id="stat-uyku">0</strong>
+                        <span>Bugün Uyku</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🧷</span>
+                    <div class="stat-info">
+                        <strong id="stat-bez">0</strong>
+                        <span>Bugün Bez</span>
+                    </div>
+                </div>
             </div>
+
             <div class="card">
-                <h3>Bebek Günlüğü</h3>
-                <ul id="bebek-liste"></ul>
+                <h2>Hızlı Bebek Kaydı</h2>
+                <div class="chip-group" id="bebek-chips">
+                    <button type="button" class="chip active" onclick="selectChip('bebek', 'Beslenme', this)">🍼 Beslenme</button>
+                    <button type="button" class="chip" onclick="selectChip('bebek', 'Uyku', this)">😴 Uyku</button>
+                    <button type="button" class="chip" onclick="selectChip('bebek', 'Bez Değişimi', this)">🧷 Bez</button>
+                    <button type="button" class="chip" onclick="selectChip('bebek', 'Büyüme / Ölçüm', this)">📏 Ölçüm</button>
+                </div>
+                <input type="hidden" id="bebek-tur" value="Beslenme">
+                <input type="text" id="bebek-not" placeholder="Örn: Sol göğüs 15 dk, 60ml mama, 3.8 kg...">
+                <button class="primary-btn" onclick="kayitEkle('bebek')">+ Kaydı Ekle</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Bebek Günlüğü</h3>
+                    <span class="badge" id="bebek-toplam">0 kayıt</span>
+                </div>
+                <ul id="bebek-liste" class="timeline-list"></ul>
             </div>
         </section>
 
         <!-- ANNE SEKMESİ -->
         <section id="anne" class="tab-content">
-            <div class="card">
-                <h2>Lohusa Takibi</h2>
-                <select id="anne-tur">
-                    <option value="Su Tüketimi (1 Bardak)">Su Tüketimi (+200ml)</option>
-                    <option value="Vitamin / İlaç">Vitamin / İlaç Kullanımı</option>
-                    <option value="Dinlenme / Uyku">Dinlenme / Uyku</option>
-                    <option value="Duygu Durumu">Duygu Durumu Notu</option>
-                </select>
-                <input type="text" id="anne-not" placeholder="Detay veya nasıl hissediyorsun?">
-                <button onclick="kayitEkle('anne')">Kaydet</button>
+            <div class="stats-grid two-col">
+                <div class="stat-card rose">
+                    <span class="stat-icon">💧</span>
+                    <div class="stat-info">
+                        <strong id="stat-su">0 / 12</strong>
+                        <span>Su (Bardak)</span>
+                    </div>
+                </div>
+                <div class="stat-card rose">
+                    <span class="stat-icon">💊</span>
+                    <div class="stat-info">
+                        <strong id="stat-vitamin">0</strong>
+                        <span>Vitamin / İlaç</span>
+                    </div>
+                </div>
             </div>
+
             <div class="card">
-                <h3>Anne Günlüğü</h3>
-                <ul id="anne-liste"></ul>
+                <h2>Lohusa Bakım Kaydı</h2>
+                <div class="chip-group" id="anne-chips">
+                    <button type="button" class="chip active rose-chip" onclick="selectChip('anne', 'Su Tüketimi (+1 Bardak)', this)">💧 +1 Bardak Su</button>
+                    <button type="button" class="chip rose-chip" onclick="selectChip('anne', 'Vitamin / İlaç', this)">💊 Vitamin / İlaç</button>
+                    <button type="button" class="chip rose-chip" onclick="selectChip('anne', 'Dinlenme / Uyku', this)">🛌 Dinlenme</button>
+                    <button type="button" class="chip rose-chip" onclick="selectChip('anne', 'Duygu Durumu', this)">🌷 Duygu Durumu</button>
+                </div>
+                <input type="hidden" id="anne-tur" value="Su Tüketimi (+1 Bardak)">
+                <input type="text" id="anne-not" placeholder="Örn: Demir ilacı içildi, 1 saat uyudum, iyi hissediyorum...">
+                <button class="primary-btn rose-btn" onclick="kayitEkle('anne')">+ Kaydı Ekle</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Anne Günlüğü</h3>
+                    <span class="badge rose-badge" id="anne-toplam">0 kayıt</span>
+                </div>
+                <ul id="anne-liste" class="timeline-list"></ul>
             </div>
         </section>
 
         <!-- AŞI TAKVİMİ SEKMESİ -->
         <section id="asi" class="tab-content">
             <div class="card">
-                <h2>T.C. Sağlık Bakanlığı Aşı Takvimi</h2>
-                <ul id="asi-liste"></ul>
+                <div class="card-header">
+                    <h2>T.C. Sağlık Bakanlığı Aşı Takvimi</h2>
+                    <span class="badge" id="asi-ilerleme">0 / 6</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="asi-progress"></div>
+                </div>
+                <ul id="asi-liste" class="vaccine-list"></ul>
             </div>
         </section>
     </main>
