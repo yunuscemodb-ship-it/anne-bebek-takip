@@ -5,47 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Lohusa & Bebek Bakım</title>
+<title>Lohusa & Bebek Bakım Asistanı</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f4f6fa;
+  --bg: #f7f6f2;
   --surface: #ffffff;
-  --surface-2: #f8fafc;
-  --text: #0f172a;
-  --muted: #64748b;
-  --border: rgba(226, 232, 240, 0.85);
-  --baby: #0284c7;
-  --baby-grad: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-  --baby-soft: rgba(14, 165, 233, 0.12);
+  --surface-2: #f1f0eb;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: rgba(228, 228, 231, 0.9);
+  --baby: #0d9488;
+  --baby-grad: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%);
+  --baby-soft: rgba(13, 148, 136, 0.11);
   --mom: #e11d48;
-  --mom-grad: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
-  --mom-soft: rgba(244, 63, 94, 0.12);
+  --mom-grad: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+  --mom-soft: rgba(225, 29, 72, 0.11);
   --ok: #10b981;
   --ok-soft: rgba(16, 185, 129, 0.14);
-  --warn: #f59e0b;
-  --warn-soft: rgba(245, 158, 11, 0.15);
-  --shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.03);
-  --nav-bg: rgba(255, 255, 255, 0.85);
+  --warn: #d97706;
+  --warn-soft: rgba(217, 119, 6, 0.14);
+  --shadow: 0 12px 32px -8px rgba(24, 24, 27, 0.05), 0 4px 10px -4px rgba(24, 24, 27, 0.02);
+  --nav-bg: rgba(255, 255, 255, 0.88);
 }
 
 [data-theme="dark"] {
-  --bg: #090d16;
-  --surface: #111827;
-  --surface-2: #1e293b;
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --border: rgba(51, 65, 85, 0.6);
-  --baby: #38bdf8;
-  --baby-soft: rgba(56, 189, 248, 0.15);
+  --bg: #0b0f17;
+  --surface: #131a26;
+  --surface-2: #1c2536;
+  --text: #f4f4f5;
+  --muted: #9ca3af;
+  --border: rgba(55, 65, 81, 0.55);
+  --baby: #2dd4bf;
+  --baby-soft: rgba(45, 212, 191, 0.14);
   --mom: #fb7185;
-  --mom-soft: rgba(251, 113, 133, 0.15);
+  --mom-soft: rgba(251, 113, 133, 0.14);
   --ok: #34d399;
-  --ok-soft: rgba(52, 211, 153, 0.15);
+  --ok-soft: rgba(52, 211, 153, 0.14);
   --warn: #fbbf24;
   --warn-soft: rgba(251, 191, 36, 0.15);
-  --shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.45);
-  --nav-bg: rgba(17, 24, 39, 0.85);
+  --shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.5);
+  --nav-bg: rgba(19, 26, 38, 0.88);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -54,41 +54,60 @@ body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg);
   color: var(--text);
-  padding-bottom: 105px;
+  padding-bottom: 110px;
   min-height: 100vh;
   transition: background 0.25s ease, color 0.25s ease;
 }
 
-.app { max-width: 490px; margin: 0 auto; padding: 18px 16px; }
+.app { max-width: 480px; margin: 0 auto; padding: 20px 16px; }
+
+/* Toast Bildirimi */
+.toast {
+  position: fixed;
+  top: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--surface);
+  padding: 11px 20px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.2);
+  z-index: 500;
+  transition: top 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.toast.show { top: 18px; }
 
 /* Header */
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
-.brand { display: flex; align-items: center; gap: 11px; }
+.brand { display: flex; align-items: center; gap: 12px; }
 .avatar {
   width: 44px; height: 44px;
   border-radius: 15px;
   background: var(--baby-grad);
   color: #fff;
   display: flex; align-items: center; justify-content: center;
-  font-size: 1.35rem;
-  box-shadow: 0 8px 18px -4px rgba(2, 132, 199, 0.4);
+  box-shadow: 0 8px 20px -4px rgba(13, 148, 136, 0.38);
 }
-.brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; }
-.brand p { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
+.brand h1 { font-size: 1.22rem; font-weight: 800; letter-spacing: -0.03em; }
+.brand p { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
 
-.header-actions { display: flex; gap: 8px; }
+.header-btns { display: flex; gap: 8px; }
 .icon-btn {
   width: 38px; height: 38px;
   border-radius: 13px;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
-  font-size: 1rem;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer;
   box-shadow: var(--shadow);
@@ -96,36 +115,36 @@ body {
 }
 .icon-btn:active { transform: scale(0.92); }
 
-/* Smart Status Pill */
-.status-card {
+/* Smart Status Bar */
+.status-pill {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
-  padding: 12px 15px;
+  padding: 13px 15px;
   margin-bottom: 16px;
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   box-shadow: var(--shadow);
 }
-.status-dot {
+.pulse-dot {
   width: 10px; height: 10px;
   border-radius: 50%;
   background: var(--ok);
   box-shadow: 0 0 0 4px var(--ok-soft);
   flex-shrink: 0;
 }
-.status-card.warn .status-dot {
+.status-pill.warn .pulse-dot {
   background: var(--warn);
   box-shadow: 0 0 0 4px var(--warn-soft);
 }
-.status-text { font-size: 0.8rem; font-weight: 600; line-height: 1.35; }
-.status-sub { font-size: 0.7rem; color: var(--muted); font-weight: 500; }
+.status-title { font-size: 0.81rem; font-weight: 700; }
+.status-sub { font-size: 0.71rem; color: var(--muted); margin-top: 1px; }
 
 /* Views */
-.view { display: none; animation: fadeSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.view { display: none; animation: fadeUp 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
 .view.active { display: block; }
-@keyframes fadeSlide {
+@keyframes fadeUp {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
@@ -137,69 +156,73 @@ body {
   gap: 10px;
   margin-bottom: 16px;
 }
-.kpi-card {
+.kpi-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 14px 10px;
+  border-radius: 22px;
+  padding: 15px 10px;
   text-align: center;
   box-shadow: var(--shadow);
 }
-.kpi-ico {
-  width: 34px; height: 34px;
-  border-radius: 11px;
+.kpi-icon {
+  width: 36px; height: 36px;
+  border-radius: 12px;
   background: var(--baby-soft);
+  color: var(--baby);
   display: inline-flex; align-items: center; justify-content: center;
-  font-size: 1rem;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
-.kpi-card strong { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
-.kpi-card span { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+.kpi-box strong { display: block; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; }
+.kpi-box span { font-size: 0.69rem; color: var(--muted); font-weight: 600; }
 
 /* Premium Timer Card */
-.timer-box {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0c4a6e 100%);
+.timer-card {
+  background: linear-gradient(135deg, #111827 0%, #1e293b 55%, #115e59 100%);
   color: #fff;
-  border-radius: 24px;
-  padding: 18px;
+  border-radius: 26px;
+  padding: 20px;
   margin-bottom: 16px;
-  box-shadow: 0 18px 35px -10px rgba(15, 23, 42, 0.38);
+  box-shadow: 0 20px 38px -12px rgba(17, 24, 39, 0.4);
   position: relative;
   overflow: hidden;
 }
-.timer-box::after {
+.timer-card.running::before {
   content: "";
   position: absolute;
-  top: -40px; right: -40px;
-  width: 130px; height: 130px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%);
-  pointer-events: none;
+  top: 18px; right: 18px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 12px #34d399;
+  animation: blink 1.2s infinite;
 }
-.seg-control {
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+.seg-bar {
   display: inline-flex;
   background: rgba(255, 255, 255, 0.1);
   padding: 4px;
-  border-radius: 12px;
-  margin-bottom: 14px;
+  border-radius: 13px;
+  margin-bottom: 16px;
 }
-.seg-btn {
+.seg-item {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.72);
   padding: 6px 12px;
-  border-radius: 9px;
+  border-radius: 10px;
   font-family: inherit;
   font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s;
 }
-.seg-btn.active { background: #fff; color: #0f172a; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
-.timer-main { display: flex; justify-content: space-between; align-items: center; }
-.timer-digits { font-size: 2.2rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
-.timer-hint { font-size: 0.7rem; opacity: 0.7; font-weight: 500; }
-.timer-btns { display: flex; gap: 8px; }
-.t-action {
+.seg-item.active { background: #fff; color: #111827; }
+.timer-body { display: flex; justify-content: space-between; align-items: center; }
+.timer-val { font-size: 2.3rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.timer-sub { font-size: 0.71rem; opacity: 0.72; }
+.t-btns { display: flex; gap: 8px; }
+.t-btn {
   border: none;
   padding: 11px 16px;
   border-radius: 14px;
@@ -209,11 +232,11 @@ body {
   cursor: pointer;
   transition: transform 0.1s;
 }
-.t-action:active { transform: scale(0.94); }
-.t-play { background: #38bdf8; color: #0f172a; }
-.t-done { background: #10b981; color: #fff; display: none; }
+.t-btn:active { transform: scale(0.94); }
+.t-start { background: #2dd4bf; color: #0f172a; }
+.t-save { background: #10b981; color: #fff; display: none; }
 
-/* Cards & Quick Tiles */
+/* Card & Weekly Mini Chart */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -226,354 +249,324 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 13px;
+  margin-bottom: 14px;
 }
 .card-head h2 { font-size: 0.94rem; font-weight: 700; letter-spacing: -0.01em; }
 
-.quick-grid {
+.chart-bars {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   gap: 8px;
-  margin-bottom: 12px;
+  align-items: flex-end;
+  height: 82px;
+  padding-top: 10px;
 }
-.q-tile {
-  background: var(--surface-2);
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
-  padding: 10px 4px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.q-tile .q-ico { font-size: 1.25rem; display: block; margin-bottom: 4px; }
-.q-tile span { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
-.q-tile.active { background: var(--baby-soft); border-color: var(--baby); }
-.q-tile.active span { color: var(--baby); }
-.q-tile.mom.active { background: var(--mom-soft); border-color: var(--mom); }
-.q-tile.mom.active span { color: var(--mom); }
-
-/* Quick Preset Chips */
-.preset-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
-.preset-row::-webkit-scrollbar { display: none; }
-.preset {
-  flex-shrink: 0;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 6px 11px;
-  border-radius: 10px;
-  font-size: 0.73rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.preset:active { background: var(--baby-soft); }
-
-.input-group { display: flex; gap: 8px; }
-input[type="text"], input[type="date"], input[type="number"] {
+.bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+.bar-fill {
   width: 100%;
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: 1.5px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.84rem;
-  outline: none;
-  transition: border-color 0.2s;
+  max-width: 24px;
+  background: var(--baby-soft);
+  border-radius: 8px;
+  min-height: 6px;
+  transition: height 0.4s ease;
+  position: relative;
 }
-input:focus { border-color: var(--baby); background: var(--surface); }
+.bar-fill.today { background: var(--baby-grad); }
+.bar-day { font-size: 0.65rem; font-weight: 700; color: var(--muted); }
 
-.primary-btn {
-  background: var(--baby-grad);
-  color: #fff;
-  border: none;
-  padding: 0 18px;
-  border-radius: 14px;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 0.85rem;
-  cursor: pointer;
-  flex-shrink: 0;
-  box-shadow: 0 6px 16px -4px rgba(2, 132, 199, 0.35);
-}
-.primary-btn.mom {
-  background: var(--mom-grad);
-  box-shadow: 0 6px 16px -4px rgba(225, 29, 72, 0.35);
-}
-.primary-btn:active { transform: scale(0.96); }
-
-/* Filter Pills */
-.filter-bar { display: flex; gap: 6px; margin-bottom: 10px; }
-.f-pill {
+/* Filter Bar & Timeline */
+.filter-pills { display: flex; gap: 6px; margin-bottom: 12px; }
+.f-btn {
   background: var(--surface-2);
   border: none;
   color: var(--muted);
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 99px;
   font-family: inherit;
   font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
 }
-.f-pill.active { background: var(--text); color: var(--surface); }
+.f-btn.active { background: var(--text); color: var(--surface); }
 
-/* Timeline */
-.log-row {
+.log-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 12px 0;
   border-bottom: 1px solid var(--border);
 }
-.log-row:last-child { border-bottom: none; padding-bottom: 0; }
+.log-item:last-child { border-bottom: none; padding-bottom: 0; }
 .log-left { display: flex; align-items: center; gap: 12px; }
-.log-badge {
+.log-ico {
   width: 40px; height: 40px;
-  border-radius: 13px;
+  border-radius: 14px;
   background: var(--baby-soft);
+  color: var(--baby);
   display: flex; align-items: center; justify-content: center;
-  font-size: 1.1rem;
   flex-shrink: 0;
 }
-.log-badge.mom { background: var(--mom-soft); }
-.log-name { font-size: 0.86rem; font-weight: 700; }
-.log-meta { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
-.del-icon {
+.log-ico.mom { background: var(--mom-soft); color: var(--mom); }
+.log-title { font-size: 0.86rem; font-weight: 700; }
+.log-sub { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+.del-btn {
   background: none; border: none; color: var(--muted);
   width: 30px; height: 30px; border-radius: 10px;
-  cursor: pointer; font-size: 0.9rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
 }
-.del-icon:hover { background: var(--mom-soft); color: var(--mom); }
+.del-btn:hover { background: var(--mom-soft); color: var(--mom); }
 
-/* Water Ring Card (Anne) */
-.water-hero {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.ring-wrap { position: relative; width: 78px; height: 78px; flex-shrink: 0; }
-.ring-wrap svg { transform: rotate(-90deg); width: 78px; height: 78px; }
-.ring-bg { fill: none; stroke: var(--surface-2); stroke-width: 8; }
-.ring-prog {
-  fill: none;
-  stroke: #0ea5e9;
-  stroke-width: 8;
-  stroke-linecap: round;
-  stroke-dasharray: 213.6;
-  stroke-dashoffset: 213.6;
+/* Anne Water Ring */
+.water-box { display: flex; align-items: center; gap: 16px; }
+.ring-box { position: relative; width: 78px; height: 78px; flex-shrink: 0; }
+.ring-box svg { transform: rotate(-90deg); width: 78px; height: 78px; }
+.ring-track { fill: none; stroke: var(--surface-2); stroke-width: 8; }
+.ring-val {
+  fill: none; stroke: var(--baby); stroke-width: 8;
+  stroke-linecap: round; stroke-dasharray: 213.6; stroke-dashoffset: 213.6;
   transition: stroke-dashoffset 0.4s ease;
 }
-.ring-label {
+.ring-txt {
   position: absolute; inset: 0;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  display: flex; align-items: center; justify-content: center;
   font-size: 0.82rem; font-weight: 800;
 }
-.water-info { flex: 1; }
-.water-info h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 3px; }
-.water-info p { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
 
-/* Mood Grid */
-.mood-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
-.mood-item {
+.mood-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.mood-card {
   background: var(--surface-2);
   border: 1.5px solid var(--border);
-  border-radius: 15px;
-  padding: 10px 4px;
+  border-radius: 16px;
+  padding: 11px 4px;
   text-align: center;
   cursor: pointer;
   transition: transform 0.12s;
 }
-.mood-item:active { transform: scale(0.93); border-color: var(--mom); background: var(--mom-soft); }
-.mood-item div { font-size: 1.35rem; }
-.mood-item span { display: block; font-size: 0.65rem; font-weight: 700; color: var(--muted); margin-top: 3px; }
+.mood-card:active { transform: scale(0.92); border-color: var(--mom); background: var(--mom-soft); }
+.mood-card span { display: block; font-size: 0.66rem; font-weight: 700; color: var(--muted); margin-top: 5px; }
 
-/* Vaccines */
-.vac-row {
+/* Vaccines & Growth */
+.vac-item {
   display: flex; align-items: center; gap: 12px;
-  padding: 13px;
-  border-radius: 16px;
-  background: var(--surface-2);
-  border: 1.5px solid var(--border);
-  margin-bottom: 9px;
-  cursor: pointer;
-  transition: all 0.2s;
+  padding: 13px; border-radius: 16px;
+  background: var(--surface-2); border: 1.5px solid var(--border);
+  margin-bottom: 9px; cursor: pointer;
 }
-.vac-row.done { background: var(--ok-soft); border-color: var(--ok); }
-.vac-row input { width: 19px; height: 19px; accent-color: var(--ok); }
-.vac-txt strong { display: block; font-size: 0.84rem; }
-.vac-txt span { font-size: 0.72rem; color: var(--muted); }
+.vac-item.done { background: var(--ok-soft); border-color: var(--ok); }
+.vac-item input { width: 18px; height: 18px; accent-color: var(--ok); }
 
-/* Floating Bottom Nav */
+input[type="text"], input[type="date"], input[type="number"] {
+  width: 100%; padding: 12px 14px;
+  border-radius: 14px; border: 1.5px solid var(--border);
+  background: var(--surface-2); color: var(--text);
+  font-family: inherit; font-size: 0.84rem; outline: none;
+}
+input:focus { border-color: var(--baby); background: var(--surface); }
+
+.btn-primary {
+  background: var(--baby-grad); color: #fff; border: none;
+  padding: 12px 18px; border-radius: 14px;
+  font-family: inherit; font-weight: 700; font-size: 0.84rem;
+  cursor: pointer; box-shadow: 0 6px 16px -4px rgba(13, 148, 136, 0.35);
+}
+.btn-primary.mom { background: var(--mom-grad); box-shadow: 0 6px 16px -4px rgba(225, 29, 72, 0.35); }
+.btn-primary:active { transform: scale(0.97); }
+
+/* Floating Bottom Nav with Center Action Button */
 .bottom-nav {
   position: fixed;
   bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 28px);
-  max-width: 462px;
+  max-width: 452px;
   background: var(--nav-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: 26px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 6px;
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.18);
+  grid-template-columns: 1fr 1fr auto 1fr 1fr;
+  align-items: center;
+  padding: 6px 8px;
+  box-shadow: 0 20px 42px -10px rgba(0, 0, 0, 0.18);
   z-index: 100;
 }
-.nav-tab {
-  background: none;
-  border: none;
-  padding: 8px 4px;
-  border-radius: 17px;
+.nav-item {
+  background: none; border: none;
+  padding: 7px 2px;
   display: flex; flex-direction: column; align-items: center; gap: 3px;
-  font-family: inherit;
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--muted);
-  cursor: pointer;
-  transition: all 0.2s;
+  font-family: inherit; font-size: 0.66rem; font-weight: 700;
+  color: var(--muted); cursor: pointer;
 }
-.nav-tab .n-ico { font-size: 1.15rem; }
-.nav-tab.active { background: var(--text); color: var(--surface); }
+.nav-item.active { color: var(--baby); }
+
+.fab-add {
+  width: 48px; height: 48px;
+  border-radius: 18px;
+  background: var(--text);
+  color: var(--surface);
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 6px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+  transition: transform 0.15s;
+}
+.fab-add:active { transform: scale(0.9); }
+
+/* Bottom Sheet Drawer */
+.sheet-bg {
+  position: fixed; inset: 0;
+  background: rgba(9, 13, 22, 0.55);
+  backdrop-filter: blur(4px);
+  display: none; align-items: flex-end; justify-content: center;
+  z-index: 300;
+}
+.sheet-bg.open { display: flex; }
+.sheet {
+  background: var(--surface);
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  padding: 14px 20px 28px;
+  width: 100%; max-width: 480px;
+  animation: slideSheet 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes slideSheet { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.sheet-handle { width: 40px; height: 4px; background: var(--border); border-radius: 99px; margin: 0 auto 14px; }
+
+.sheet-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--surface-2); padding: 4px; border-radius: 14px; margin-bottom: 14px; }
+.s-tab { border: none; background: none; padding: 8px; border-radius: 11px; font-family: inherit; font-weight: 700; font-size: 0.8rem; color: var(--muted); cursor: pointer; }
+.s-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+
+.chip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+.c-opt {
+  background: var(--surface-2); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 11px;
+  font-family: inherit; font-size: 0.8rem; font-weight: 700; color: var(--text);
+  cursor: pointer; text-align: left; display: flex; align-items: center; gap: 8px;
+}
+.c-opt.active { border-color: var(--baby); background: var(--baby-soft); color: var(--baby); }
+.c-opt.mom.active { border-color: var(--mom); background: var(--mom-soft); color: var(--mom); }
 
 /* Modal */
 .modal-bg {
-  position: fixed; inset: 0;
-  background: rgba(9, 13, 22, 0.6);
-  backdrop-filter: blur(4px);
-  display: none; align-items: center; justify-content: center;
-  padding: 16px; z-index: 200;
+  position: fixed; inset: 0; background: rgba(9, 13, 22, 0.55);
+  backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center;
+  padding: 16px; z-index: 350;
 }
 .modal-bg.open { display: flex; }
-.modal-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 20px;
-  width: 100%; max-width: 390px;
-  box-shadow: var(--shadow);
-}
+.modal-box { background: var(--surface); border-radius: 24px; padding: 20px; width: 100%; max-width: 390px; border: 1px solid var(--border); }
 .sec-btn {
-  width: 100%; padding: 11px;
-  border-radius: 13px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  font-family: inherit; font-weight: 700; font-size: 0.8rem;
+  width: 100%; padding: 11px; border-radius: 13px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-family: inherit; font-weight: 700; font-size: 0.8rem;
   cursor: pointer; margin-top: 8px;
 }
 </style>
 </head>
 <body>
+
+<div class="toast" id="toast">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg">Kaydedildi</span>
+</div>
+
 <div class="app">
   <!-- Header -->
   <header class="header">
     <div class="brand">
-      <div class="avatar">👶🏻</div>
+      <div class="avatar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>
+      </div>
       <div>
         <h1 id="app-title">Anne & Bebek</h1>
-        <p id="app-subtitle">Lohusa ve Yenidoğan Asistanı</p>
+        <p id="app-sub">Lohusa ve Yenidoğan Bakım</p>
       </div>
     </div>
-    <div class="header-actions">
-      <button class="icon-btn" onclick="toggleTheme()" title="Gece/Gündüz Modu" id="theme-btn">🌙</button>
-      <button class="icon-btn" onclick="openModal()" title="Profil & Rapor">⚙️</button>
+    <div class="header-btns">
+      <button class="icon-btn" onclick="toggleTheme()" id="theme-ico" title="Tema Değiştir">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <button class="icon-btn" onclick="openModal()" title="Profil & Rapor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
     </div>
   </header>
 
-  <!-- Akıllı Durum Kartı -->
-  <div class="status-card" id="status-card">
-    <div class="status-dot"></div>
+  <!-- Smart Status Pill -->
+  <div class="status-pill" id="status-pill">
+    <div class="pulse-dot"></div>
     <div>
-      <div class="status-text" id="status-main">Beslenme takibi hazır</div>
-      <div class="status-sub" id="status-sub">İlk kaydı eklediğinizde geçen süre otomatik hesaplanır.</div>
+      <div class="status-title" id="st-main">Beslenme takibi hazır</div>
+      <div class="status-sub" id="st-sub">Ortadaki + butonundan ilk kaydınızı ekleyebilirsiniz.</div>
     </div>
   </div>
 
   <!-- 1. BEBEK SEKMESİ -->
   <section id="view-bebek" class="view active">
     <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-ico">🍼</div>
+      <div class="kpi-box">
+        <div class="kpi-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4"/><path d="M8 6h8l1 4v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10l1-4Z"/></svg>
+        </div>
         <strong id="k-bes">0</strong>
         <span>Beslenme</span>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-ico">😴</div>
+      <div class="kpi-box">
+        <div class="kpi-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </div>
         <strong id="k-uyk">0</strong>
         <span>Uyku</span>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-ico">🧷</div>
+      <div class="kpi-box">
+        <div class="kpi-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
         <strong id="k-bez">0</strong>
         <span>Bez</span>
       </div>
     </div>
 
     <!-- Kronometre -->
-    <div class="timer-box">
-      <div class="seg-control">
-        <button class="seg-btn active" onclick="setMode('Emzirme (Sol Göğüs)', '🤱', this)">Sol Göğüs</button>
-        <button class="seg-btn" onclick="setMode('Emzirme (Sağ Göğüs)', '🤱', this)">Sağ Göğüs</button>
-        <button class="seg-btn" onclick="setMode('Uyku Süresi', '😴', this)">Uyku</button>
+    <div class="timer-card" id="timer-card">
+      <div class="seg-bar">
+        <button class="seg-item active" onclick="setMode('Emzirme (Sol Göğüs)', 'feed', this)">Sol Göğüs</button>
+        <button class="seg-item" onclick="setMode('Emzirme (Sağ Göğüs)', 'feed', this)">Sağ Göğüs</button>
+        <button class="seg-item" onclick="setMode('Uyku Süresi', 'sleep', this)">Uyku</button>
       </div>
-      <div class="timer-main">
+      <div class="timer-body">
         <div>
-          <div class="timer-digits" id="clock">00:00</div>
-          <div class="timer-hint" id="timer-hint">Sol Göğüs seçili</div>
+          <div class="timer-val" id="clock">00:00</div>
+          <div class="timer-sub" id="t-hint">Sol Göğüs seçili</div>
         </div>
-        <div class="timer-btns">
-          <button class="t-action t-play" id="t-play" onclick="toggleTimer()">Başlat</button>
-          <button class="t-action t-done" id="t-done" onclick="saveTimer()">Kaydet</button>
+        <div class="t-btns">
+          <button class="t-btn t-start" id="t-play" onclick="toggleTimer()">Başlat</button>
+          <button class="t-btn t-save" id="t-save" onclick="saveTimer()">Kaydet</button>
         </div>
       </div>
     </div>
 
-    <!-- Hızlı Kayıt -->
-    <div class="card">
-      <div class="card-head"><h2>Hızlı Kayıt</h2></div>
-      <div class="quick-grid" id="b-tiles">
-        <div class="q-tile active" onclick="selectTile('bebek', 'Beslenme', '🍼', this)">
-          <span class="q-ico">🍼</span><span>Beslenme</span>
-        </div>
-        <div class="q-tile" onclick="selectTile('bebek', 'Uyku', '😴', this)">
-          <span class="q-ico">😴</span><span>Uyku</span>
-        </div>
-        <div class="q-tile" onclick="selectTile('bebek', 'Bez Değişimi', '🧷', this)">
-          <span class="q-ico">🧷</span><span>Bez</span>
-        </div>
-        <div class="q-tile" onclick="selectTile('bebek', 'Vitamin / İlaç', '💧', this)">
-          <span class="q-ico">💧</span><span>D Vitamini</span>
-        </div>
-      </div>
-
-      <div class="preset-row">
-        <button class="preset" onclick="quickAdd('bebek', 'Beslenme (Mama)', '🍼', '60 ml Mama')">+ 60ml Mama</button>
-        <button class="preset" onclick="quickAdd('bebek', 'Beslenme (Mama)', '🍼', '90 ml Mama')">+ 90ml Mama</button>
-        <button class="preset" onclick="quickAdd('bebek', 'Islak Bez', '💧', 'İdrarlı bez')">+ Islak Bez</button>
-        <button class="preset" onclick="quickAdd('bebek', 'Kirli Bez', '🧷', 'Kaka + İdrar')">+ Kirli Bez</button>
-        <button class="preset" onclick="quickAdd('bebek', 'D Vitamini', '☀️', '3 Damla D3')">+ D3 Damla</button>
-      </div>
-
-      <div class="input-group">
-        <input type="text" id="b-note" placeholder="Özel not (Örn: Gazı çıkarıldı, 36.7°C)...">
-        <button class="primary-btn" onclick="addEntry('bebek')">Ekle</button>
-      </div>
-    </div>
-
-    <!-- Günlük Liste -->
+    <!-- Haftalık Beslenme Grafiği -->
     <div class="card">
       <div class="card-head">
-        <h2>Bebek Günlüğü</h2>
-        <span style="font-size:0.75rem; color:var(--muted); font-weight:700;" id="b-total">0 kayıt</span>
+        <h2>Son 7 Gün Beslenme Sıklığı</h2>
+        <span style="font-size:0.72rem; color:var(--baby); font-weight:700;">Haftalık Özet</span>
       </div>
-      <div class="filter-bar">
-        <button class="f-pill active" onclick="setFilter('all', this)">Tümü</button>
-        <button class="f-pill" onclick="setFilter('Beslenme', this)">Beslenme</button>
-        <button class="f-pill" onclick="setFilter('Uyku', this)">Uyku</button>
-        <button class="f-pill" onclick="setFilter('Bez', this)">Bez</button>
+      <div class="chart-bars" id="week-chart"></div>
+    </div>
+
+    <!-- Bebek Günlüğü -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Günlük Akış</h2>
+        <span style="font-size:0.74rem; color:var(--muted); font-weight:700;" id="b-cnt">0 kayıt</span>
+      </div>
+      <div class="filter-pills">
+        <button class="f-btn active" onclick="setFilter('all', this)">Tümü</button>
+        <button class="f-btn" onclick="setFilter('Beslenme', this)">Beslenme</button>
+        <button class="f-btn" onclick="setFilter('Uyku', this)">Uyku</button>
+        <button class="f-btn" onclick="setFilter('Bez', this)">Bez</button>
       </div>
       <div id="b-list"></div>
     </div>
@@ -581,56 +574,51 @@ input:focus { border-color: var(--baby); background: var(--surface); }
 
   <!-- 2. ANNE SEKMESİ -->
   <section id="view-anne" class="view">
-    <div class="card water-hero">
-      <div class="ring-wrap">
+    <div class="card water-box">
+      <div class="ring-box">
         <svg viewBox="0 0 80 80">
-          <circle class="ring-bg" cx="40" cy="40" r="34"></circle>
-          <circle class="ring-prog" id="water-ring" cx="40" cy="40" r="34"></circle>
+          <circle class="ring-track" cx="40" cy="40" r="34"></circle>
+          <circle class="ring-val" id="w-ring" cx="40" cy="40" r="34"></circle>
         </svg>
-        <div class="ring-label" id="water-text">0/12</div>
+        <div class="ring-txt" id="w-txt">0/12</div>
       </div>
-      <div class="water-info">
-        <h3>Günlük Su Hedefi (3 Litre)</h3>
-        <p>Emzirme döneminde süt üretimi için düzenli su tüketimi kritiktir.</p>
-        <button class="primary-btn" style="padding:9px 14px; font-size:0.78rem;" onclick="quickAdd('anne', 'Su Tüketimi (+250ml)', '💧', '1 Bardak Su')">+1 Bardak Su İçtim 💧</button>
+      <div style="flex:1">
+        <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:3px;">Günlük Su Hedefi (3L)</h3>
+        <p style="font-size:0.74rem; color:var(--muted); margin-bottom:10px;">Süt üretimi ve iyileşme için düzenli su tüketimi.</p>
+        <button class="btn-primary" style="padding:8px 14px; font-size:0.78rem;" onclick="quickLog('anne', 'Su Tüketimi (+250ml)', 'water', '1 Bardak Su')">+1 Bardak Su Ekle</button>
       </div>
     </div>
 
     <div class="card">
       <div class="card-head"><h2>Bugün Nasıl Hissediyorsun?</h2></div>
-      <div class="mood-grid">
-        <div class="mood-item" onclick="quickAdd('anne', 'Ruh Hali: Enerjik & İyi', '🥰', 'Lohusa duygu durumu')"><div>🥰</div><span>Harika</span></div>
-        <div class="mood-item" onclick="quickAdd('anne', 'Ruh Hali: Sakin', '😊', 'Lohusa duygu durumu')"><div>😊</div><span>İyi</span></div>
-        <div class="mood-item" onclick="quickAdd('anne', 'Ruh Hali: Yorgun', '😴', 'Uykusuz / Yorgun')"><div>😴</div><span>Yorgun</span></div>
-        <div class="mood-item" onclick="quickAdd('anne', 'Ruh Hali: Hassas', '🥺', 'Duygusal / Hassas')"><div>🥺</div><span>Hassas</span></div>
-        <div class="mood-item" onclick="quickAdd('anne', 'Ruh Hali: Destek Lazım', '😔', 'Zorlayıcı gün')"><div>😔</div><span>Zor</span></div>
-      </div>
-
-      <div class="quick-grid" id="a-tiles">
-        <div class="q-tile mom active" onclick="selectTile('anne', 'Vitamin / İlaç', '💊', this)">
-          <span class="q-ico">💊</span><span>İlaç/Vit.</span>
+      <div class="mood-bar">
+        <div class="mood-card" onclick="quickLog('anne', 'Ruh Hali: Enerjik', 'heart', 'Çok iyi hissediyor')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--mom)" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span>Harika</span>
         </div>
-        <div class="q-tile mom" onclick="selectTile('anne', 'Dinlenme / Uyku', '🛌', this)">
-          <span class="q-ico">🛌</span><span>Dinlenme</span>
+        <div class="mood-card" onclick="quickLog('anne', 'Ruh Hali: Sakin', 'smile', 'Sakin ve dengeli')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--baby)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          <span>İyi</span>
         </div>
-        <div class="q-tile mom" onclick="selectTile('anne', 'Kegel Egzersizi', '🧘‍♀️', this)">
-          <span class="q-ico">🧘‍♀️</span><span>Kegel</span>
+        <div class="mood-card" onclick="quickLog('anne', 'Ruh Hali: Yorgun', 'sleep', 'Uykusuz / Yorgun')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span>Yorgun</span>
         </div>
-        <div class="q-tile mom" onclick="selectTile('anne', 'İyileşme Notu', '🩺', this)">
-          <span class="q-ico">🩺</span><span>Kontrol</span>
+        <div class="mood-card" onclick="quickLog('anne', 'Ruh Hali: Hassas', 'heart', 'Duygusal / Hassas')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="8" y1="15" x2="16" y2="15"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          <span>Hassas</span>
         </div>
-      </div>
-
-      <div class="input-group">
-        <input type="text" id="a-note" placeholder="Demir ilacı, ağrı durumu veya uyku süresi...">
-        <button class="primary-btn mom" onclick="addEntry('anne')">Ekle</button>
+        <div class="mood-card" onclick="quickLog('anne', 'Ruh Hali: Destek Lazım', 'heart', 'Zorlayıcı gün')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--mom)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          <span>Zor</span>
+        </div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-head">
         <h2>Anne Günlüğü</h2>
-        <span style="font-size:0.75rem; color:var(--muted); font-weight:700;" id="a-total">0 kayıt</span>
+        <span style="font-size:0.74rem; color:var(--muted); font-weight:700;" id="a-cnt">0 kayıt</span>
       </div>
       <div id="a-list"></div>
     </div>
@@ -639,17 +627,17 @@ input:focus { border-color: var(--baby); background: var(--surface); }
   <!-- 3. GELİŞİM SEKMESİ -->
   <section id="view-gelisim" class="view">
     <div class="card">
-      <div class="card-head"><h2>📏 Büyüme Ölçümü Ekle</h2></div>
+      <div class="card-head"><h2>Yeni Büyüme Ölçümü</h2></div>
       <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;">
         <input type="number" step="0.01" id="g-kilo" placeholder="Kilo (kg)">
         <input type="number" step="0.1" id="g-boy" placeholder="Boy (cm)">
         <input type="number" step="0.1" id="g-bas" placeholder="Baş (cm)">
       </div>
-      <button class="primary-btn" style="width:100%; padding:12px;" onclick="addGrowth()">Ölçümü Kaydet</button>
+      <button class="btn-primary" style="width:100%" onclick="addGrowth()">Ölçümü Kaydet</button>
     </div>
 
     <div class="card">
-      <div class="card-head"><h2>Gelişim Geçmişi</h2></div>
+      <div class="card-head"><h2>Ölçüm Geçmişi</h2></div>
       <div id="g-list"></div>
     </div>
   </section>
@@ -666,34 +654,88 @@ input:focus { border-color: var(--baby); background: var(--surface); }
   </section>
 </div>
 
+<!-- Bottom Sheet Drawer (Ortadaki + Butonuyla Açılır) -->
+<div class="sheet-bg" id="sheet-bg" onclick="if(event.target===this) closeSheet()">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-tabs">
+      <button class="s-tab active" id="stab-bebek" onclick="switchSheetCat('bebek')">Bebek Kaydı</button>
+      <button class="s-tab" id="stab-anne" onclick="switchSheetCat('anne')">Anne (Lohusa)</button>
+    </div>
+
+    <div id="sheet-bebek-opts" class="chip-grid">
+      <button class="c-opt active" onclick="pickOpt('bebek', 'Beslenme (Mama)', 'feed', this)">🍼 Mama Beslenmesi</button>
+      <button class="c-opt" onclick="pickOpt('bebek', 'Uyku', 'sleep', this)">😴 Uyku Kaydı</button>
+      <button class="c-opt" onclick="pickOpt('bebek', 'Islak Bez', 'water', this)">💧 Islak Bez</button>
+      <button class="c-opt" onclick="pickOpt('bebek', 'Kirli Bez', 'diaper', this)">🧷 Kirli Bez</button>
+    </div>
+
+    <div id="sheet-anne-opts" class="chip-grid" style="display:none;">
+      <button class="c-opt mom active" onclick="pickOpt('anne', 'Vitamin / İlaç', 'med', this)">💊 Demir / Vitamin</button>
+      <button class="c-opt mom" onclick="pickOpt('anne', 'Dinlenme / Uyku', 'sleep', this)">🛌 Dinlenme</button>
+      <button class="c-opt mom" onclick="pickOpt('anne', 'Kegel Egzersizi', 'heart', this)">🧘‍♀️ Kegel (10 Tekrar)</button>
+      <button class="c-opt mom" onclick="pickOpt('anne', 'Lohusa Kontrol', 'med', this)">🩺 Kanama / Ağrı Notu</button>
+    </div>
+
+    <input type="text" id="sheet-note" placeholder="Detay ekle (Örn: 60ml, sağ göğüs, ağrı yok)..." style="margin-bottom:10px;">
+    <button class="btn-primary" id="sheet-submit" style="width:100%" onclick="submitSheet()">Kaydı Ekle</button>
+  </div>
+</div>
+
 <!-- Profil Modal -->
-<div class="modal-bg" id="modal">
-  <div class="modal-card">
+<div class="modal-bg" id="modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
     <div class="card-head">
       <h2>Profil & Doktor Raporu</h2>
       <button onclick="closeModal()" style="border:none; background:none; color:var(--text); font-size:1.1rem; cursor:pointer;">✕</button>
     </div>
     <input type="text" id="p-name" placeholder="Bebeğin Adı" style="margin-bottom:8px;">
     <input type="date" id="p-dob" style="margin-bottom:10px;">
-    <button class="primary-btn" style="width:100%; padding:12px;" onclick="saveProfile()">Profili Kaydet</button>
+    <button class="btn-primary" style="width:100%" onclick="saveProfile()">Profili Kaydet</button>
     <button class="sec-btn" onclick="copyReport()">📋 Doktor Kontrolü Özetini Kopyala</button>
     <button class="sec-btn" onclick="exportData()">💾 Yedek İndir (JSON)</button>
   </div>
 </div>
 
-<!-- Bottom Navigation -->
+<!-- Floating Bottom Nav -->
 <nav class="bottom-nav">
-  <button class="nav-tab active" onclick="switchView('bebek', this)"><span class="n-ico">👶🏻</span><span>Bebek</span></button>
-  <button class="nav-tab" onclick="switchView('anne', this)"><span class="n-ico">🌸</span><span>Anne</span></button>
-  <button class="nav-tab" onclick="switchView('gelisim', this)"><span class="n-ico">📏</span><span>Gelişim</span></button>
-  <button class="nav-tab" onclick="switchView('asi', this)"><span class="n-ico">💉</span><span>Aşılar</span></button>
+  <button class="nav-item active" onclick="switchView('bebek', this)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><circle cx="12" cy="12" r="10"/></svg>
+    <span>Bebek</span>
+  </button>
+  <button class="nav-item" onclick="switchView('anne', this)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+    <span>Anne</span>
+  </button>
+  <button class="fab-add" onclick="openSheet()" title="Hızlı Kayıt Ekle">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  </button>
+  <button class="nav-item" onclick="switchView('gelisim', this)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <span>Gelişim</span>
+  </button>
+  <button class="nav-item" onclick="switchView('asi', this)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/></svg>
+    <span>Aşılar</span>
+  </button>
 </nav>
 
 <script>
-const appState = {
-  bebek: { t: 'Beslenme', i: '🍼' },
-  anne: { t: 'Vitamin / İlaç', i: '💊' },
-  timer: { t: 'Emzirme (Sol Göğüs)', i: '🤱' },
+const icons = {
+  feed: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4"/><path d="M8 6h8l1 4v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10l1-4Z"/></svg>',
+  sleep: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+  water: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+  diaper: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  med: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>',
+  heart: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+  smile: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>'
+};
+
+const st = {
+  sheetCat: 'bebek',
+  bebek: { t: 'Beslenme (Mama)', k: 'feed' },
+  anne: { t: 'Vitamin / İlaç', k: 'med' },
+  timer: { t: 'Emzirme (Sol Göğüs)', k: 'feed' },
   filter: 'all'
 };
 
@@ -707,63 +749,100 @@ const vaccines = [
   { id: 7, n: "KKK & Suçiçeği", t: "12. Ayın Sonunda" }
 ];
 
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
 function toggleTheme() {
   const html = document.documentElement;
   const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
   html.setAttribute('data-theme', next);
   localStorage.setItem('theme', next);
-  document.getElementById('theme-btn').textContent = next === 'dark' ? '☀️' : '🌙';
 }
-if (localStorage.getItem('theme') === 'dark') toggleTheme();
+if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
 
 function switchView(id, btn) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
   document.getElementById('view-' + id).classList.add('active');
   btn.classList.add('active');
 }
 
-function selectTile(cat, t, i, el) {
-  document.querySelectorAll(`#${cat[0]}-tiles .q-tile`).forEach(x => x.classList.remove('active'));
+// Bottom Sheet Kontrolleri
+function openSheet() { document.getElementById('sheet-bg').classList.add('open'); }
+function closeSheet() { document.getElementById('sheet-bg').classList.remove('open'); }
+
+function switchSheetCat(cat) {
+  st.sheetCat = cat;
+  document.getElementById('stab-bebek').classList.toggle('active', cat === 'bebek');
+  document.getElementById('stab-anne').classList.toggle('active', cat === 'anne');
+  document.getElementById('sheet-bebek-opts').style.display = cat === 'bebek' ? 'grid' : 'none';
+  document.getElementById('sheet-anne-opts').style.display = cat === 'anne' ? 'grid' : 'none';
+  document.getElementById('sheet-submit').className = cat === 'anne' ? 'btn-primary mom' : 'btn-primary';
+}
+
+function pickOpt(cat, t, k, el) {
+  document.querySelectorAll(`#sheet-${cat}-opts .c-opt`).forEach(x => x.classList.remove('active'));
   el.classList.add('active');
-  appState[cat] = { t, i };
+  st[cat] = { t, k };
 }
 
-function setFilter(f, btn) {
-  appState.filter = f;
-  document.querySelectorAll('.f-pill').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-  render();
+function submitSheet() {
+  const cat = st.sheetCat;
+  const note = document.getElementById('sheet-note').value.trim();
+  quickLog(cat, st[cat].t, st[cat].k, note);
+  document.getElementById('sheet-note').value = '';
+  closeSheet();
 }
 
-function quickAdd(cat, t, i, n) {
-  saveEntry(cat, t, i, n);
-}
-
-function addEntry(cat) {
-  const inp = document.getElementById(cat[0] + '-note');
-  saveEntry(cat, appState[cat].t, appState[cat].i, inp.value.trim());
-  inp.value = '';
-}
-
-function saveEntry(cat, t, i, n) {
+function quickLog(cat, t, k, n) {
   const now = new Date();
   const list = JSON.parse(localStorage.getItem(cat)) || [];
   list.unshift({
     id: Date.now(),
     ts: now.getTime(),
-    t, i, n,
+    t, k, n,
     g: now.toLocaleDateString('tr-TR'),
     s: now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
   });
   localStorage.setItem(cat, JSON.stringify(list));
   render();
+  showToast(`${t} kaydedildi`);
 }
 
 function delEntry(cat, id) {
-  const list = (JSON.parse(localStorage.getItem(cat)) || []).filter(x => x.id !== id);
-  localStorage.setItem(cat, JSON.stringify(list));
+  localStorage.setItem(cat, JSON.stringify((JSON.parse(localStorage.getItem(cat)) || []).filter(x => x.id !== id)));
   render();
+  showToast('Kayıt silindi');
+}
+
+function setFilter(f, btn) {
+  st.filter = f;
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function renderWeekChart(bl) {
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86400000);
+    const gStr = d.toLocaleDateString('tr-TR');
+    const label = d.toLocaleDateString('tr-TR', { weekday: 'short' });
+    const count = bl.filter(x => x.g === gStr && (x.t.includes('Beslenme') || x.t.includes('Emzirme'))).length;
+    days.push({ label, count, isToday: i === 0 });
+  }
+  const max = Math.max(8, ...days.map(d => d.count));
+  document.getElementById('week-chart').innerHTML = days.map(d => {
+    const h = Math.round((d.count / max) * 100);
+    return `<div class="bar-col">
+      <div class="bar-fill ${d.isToday ? 'today' : ''}" style="height:${Math.max(10, h)}%" title="${d.count} beslenme"></div>
+      <span class="bar-day">${d.label}</span>
+    </div>`;
+  }).join('');
 }
 
 function render() {
@@ -771,52 +850,49 @@ function render() {
   const bl = JSON.parse(localStorage.getItem('bebek')) || [];
   const al = JSON.parse(localStorage.getItem('anne')) || [];
 
-  // Akıllı durum çubuğu
+  renderWeekChart(bl);
+
   const lf = bl.find(x => x.t.includes('Beslenme') || x.t.includes('Emzirme'));
-  const sc = document.getElementById('status-card');
+  const sp = document.getElementById('status-pill');
   if (lf && lf.ts) {
     const mins = Math.floor((Date.now() - lf.ts) / 60000);
     const h = Math.floor(mins / 60), m = mins % 60;
-    const str = h > 0 ? `${h} saat ${m} dakika` : `${m} dakika`;
-    document.getElementById('status-main').textContent = `Son beslenme: ${str} önce`;
-    document.getElementById('status-sub').textContent = `${lf.t} • Saat ${lf.s}`;
-    sc.classList.toggle('warn', mins >= 180);
+    document.getElementById('st-main').textContent = `Son beslenme: ${h > 0 ? h + ' sa ' : ''}${m} dk önce`;
+    document.getElementById('st-sub').textContent = `${lf.t} • Saat ${lf.s}`;
+    sp.classList.toggle('warn', mins >= 180);
   }
 
-  // Bebek listesi (filtreli)
-  document.getElementById('b-total').textContent = `${bl.length} kayıt`;
-  const filteredB = appState.filter === 'all' ? bl : bl.filter(x => x.t.includes(appState.filter));
-  document.getElementById('b-list').innerHTML = filteredB.length
-    ? filteredB.slice(0, 30).map(x => `
-      <div class="log-row">
+  document.getElementById('b-cnt').textContent = `${bl.length} kayıt`;
+  const fb = st.filter === 'all' ? bl : bl.filter(x => x.t.includes(st.filter));
+  document.getElementById('b-list').innerHTML = fb.length
+    ? fb.slice(0, 30).map(x => `
+      <div class="log-item">
         <div class="log-left">
-          <div class="log-badge">${x.i || '📌'}</div>
+          <div class="log-ico">${icons[x.k] || icons.feed}</div>
           <div>
-            <div class="log-name">${x.t}</div>
-            <div class="log-meta">${x.g === bugun ? 'Bugün' : x.g} • ${x.s}${x.n ? ' — ' + x.n : ''}</div>
+            <div class="log-title">${x.t}</div>
+            <div class="log-sub">${x.g === bugun ? 'Bugün' : x.g} • ${x.s}${x.n ? ' — ' + x.n : ''}</div>
           </div>
         </div>
-        <button class="del-icon" onclick="delEntry('bebek', ${x.id})">✕</button>
+        <button class="del-btn" onclick="delEntry('bebek', ${x.id})">✕</button>
       </div>`).join('')
-    : '<p style="text-align:center;color:var(--muted);font-size:0.8rem;padding:14px 0;">Bu kategoride kayıt yok.</p>';
+    : '<p style="text-align:center;color:var(--muted);font-size:0.8rem;padding:14px 0;">Kayıt bulunmuyor.</p>';
 
-  // Anne listesi
-  document.getElementById('a-total').textContent = `${al.length} kayıt`;
+  document.getElementById('a-cnt').textContent = `${al.length} kayıt`;
   document.getElementById('a-list').innerHTML = al.length
     ? al.slice(0, 30).map(x => `
-      <div class="log-row">
+      <div class="log-item">
         <div class="log-left">
-          <div class="log-badge mom">${x.i || '🌸'}</div>
+          <div class="log-ico mom">${icons[x.k] || icons.heart}</div>
           <div>
-            <div class="log-name">${x.t}</div>
-            <div class="log-meta">${x.g === bugun ? 'Bugün' : x.g} • ${x.s}${x.n ? ' — ' + x.n : ''}</div>
+            <div class="log-title">${x.t}</div>
+            <div class="log-sub">${x.g === bugun ? 'Bugün' : x.g} • ${x.s}${x.n ? ' — ' + x.n : ''}</div>
           </div>
         </div>
-        <button class="del-icon" onclick="delEntry('anne', ${x.id})">✕</button>
+        <button class="del-btn" onclick="delEntry('anne', ${x.id})">✕</button>
       </div>`).join('')
-    : '<p style="text-align:center;color:var(--muted);font-size:0.8rem;padding:14px 0;">Henüz kayıt eklenmedi.</p>';
+    : '<p style="text-align:center;color:var(--muted);font-size:0.8rem;padding:14px 0;">Henüz kayıt yok.</p>';
 
-  // Sayaçlar & Su Halkası
   const bt = bl.filter(x => x.g === bugun);
   const at = al.filter(x => x.g === bugun);
   document.getElementById('k-bes').textContent = bt.filter(x => x.t.includes('Beslenme') || x.t.includes('Emzirme')).length;
@@ -824,72 +900,59 @@ function render() {
   document.getElementById('k-bez').textContent = bt.filter(x => x.t.includes('Bez')).length;
 
   const su = at.filter(x => x.t.includes('Su')).length;
-  document.getElementById('water-text').textContent = `${su}/12`;
-  const offset = 213.6 - (Math.min(12, su) / 12) * 213.6;
-  document.getElementById('water-ring').style.strokeDashoffset = offset;
+  document.getElementById('w-txt').textContent = `${su}/12`;
+  document.getElementById('w-ring').style.strokeDashoffset = 213.6 - (Math.min(12, su) / 12) * 213.6;
 }
 
 // Kronometre
 let tInt = null, sec = 0;
-function setMode(t, i, btn) {
-  document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+function setMode(t, k, btn) {
+  document.querySelectorAll('.seg-item').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  appState.timer = { t, i };
-  document.getElementById('timer-hint').textContent = `${btn.textContent} seçili`;
+  st.timer = { t, k };
+  document.getElementById('t-hint').textContent = `${btn.textContent} seçili`;
 }
 function toggleTimer() {
-  const play = document.getElementById('t-play'), done = document.getElementById('t-done');
+  const p = document.getElementById('t-play'), s = document.getElementById('t-save'), card = document.getElementById('timer-card');
   if (tInt) {
     clearInterval(tInt); tInt = null;
-    play.textContent = 'Devam';
+    p.textContent = 'Devam';
+    card.classList.remove('running');
   } else {
-    done.style.display = 'inline-block';
-    play.textContent = 'Duraklat';
+    s.style.display = 'inline-block';
+    p.textContent = 'Duraklat';
+    card.classList.add('running');
     tInt = setInterval(() => {
       sec++;
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      document.getElementById('clock').textContent = `${m}:${s}`;
+      document.getElementById('clock').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     }, 1000);
   }
 }
 function saveTimer() {
   clearInterval(tInt); tInt = null;
-  const dk = Math.max(1, Math.round(sec / 60));
-  saveEntry('bebek', appState.timer.t, appState.timer.i, `Süre: ${dk} dk`);
+  document.getElementById('timer-card').classList.remove('running');
+  quickLog('bebek', st.timer.t, st.timer.k, `Süre: ${Math.max(1, Math.round(sec / 60))} dk`);
   sec = 0;
   document.getElementById('clock').textContent = '00:00';
   document.getElementById('t-play').textContent = 'Başlat';
-  document.getElementById('t-done').style.display = 'none';
+  document.getElementById('t-save').style.display = 'none';
 }
 
 // Gelişim
 function addGrowth() {
-  const k = document.getElementById('g-kilo').value;
-  const b = document.getElementById('g-boy').value;
-  const bs = document.getElementById('g-bas').value;
+  const k = document.getElementById('g-kilo').value, b = document.getElementById('g-boy').value, bs = document.getElementById('g-bas').value;
   if (!k && !b && !bs) return;
   const l = JSON.parse(localStorage.getItem('gr')) || [];
   l.unshift({ t: new Date().toLocaleDateString('tr-TR'), k: k || '-', b: b || '-', bs: bs || '-' });
   localStorage.setItem('gr', JSON.stringify(l));
-  document.getElementById('g-kilo').value = '';
-  document.getElementById('g-boy').value = '';
-  document.getElementById('g-bas').value = '';
+  document.getElementById('g-kilo').value = ''; document.getElementById('g-boy').value = ''; document.getElementById('g-bas').value = '';
   renderGrowth();
+  showToast('Büyüme ölçümü kaydedildi');
 }
 function renderGrowth() {
   const l = JSON.parse(localStorage.getItem('gr')) || [];
   document.getElementById('g-list').innerHTML = l.length
-    ? l.map(x => `
-      <div class="log-row">
-        <div class="log-left">
-          <div class="log-badge">📏</div>
-          <div>
-            <div class="log-name">${x.k} kg • ${x.b} cm • Baş: ${x.bs} cm</div>
-            <div class="log-meta">Ölçüm Tarihi: ${x.t}</div>
-          </div>
-        </div>
-      </div>`).join('')
+    ? l.map(x => `<div class="log-item"><div class="log-left"><div class="log-ico">${icons.med}</div><div><div class="log-title">${x.k} kg • ${x.b} cm • Baş: ${x.bs} cm</div><div class="log-sub">${x.t}</div></div></div></div>`).join('')
     : '<p style="text-align:center;color:var(--muted);font-size:0.8rem;padding:14px 0;">Henüz ölçüm girilmedi.</p>';
 }
 
@@ -899,21 +962,21 @@ function renderVaccines() {
   let c = 0;
   document.getElementById('v-list').innerHTML = vaccines.map(v => {
     const d = !!m[v.id]; if (d) c++;
-    return `<label class="vac-row ${d ? 'done' : ''}">
+    return `<label class="vac-item ${d ? 'done' : ''}">
       <input type="checkbox" ${d ? 'checked' : ''} onchange="togVac(${v.id}, this.checked)">
-      <div class="vac-txt"><strong>${v.n}</strong><span>${v.t}</span></div>
+      <div><strong style="font-size:0.84rem;display:block">${v.n}</strong><span style="font-size:0.72rem;color:var(--muted)">${v.t}</span></div>
     </label>`;
   }).join('');
   document.getElementById('v-stat').textContent = `${c} / ${vaccines.length}`;
 }
 function togVac(id, val) {
   const m = JSON.parse(localStorage.getItem('asi')) || {};
-  m[id] = val;
-  localStorage.setItem('asi', JSON.stringify(m));
+  m[id] = val; localStorage.setItem('asi', JSON.stringify(m));
   renderVaccines();
+  showToast(val ? 'Aşı tamamlandı olarak işaretlendi' : 'Aşı işareti kaldırıldı');
 }
 
-// Profil & Rapor
+// Profil
 function openModal() {
   const p = JSON.parse(localStorage.getItem('prof')) || {};
   document.getElementById('p-name').value = p.n || '';
@@ -922,42 +985,26 @@ function openModal() {
 }
 function closeModal() { document.getElementById('modal').classList.remove('open'); }
 function saveProfile() {
-  localStorage.setItem('prof', JSON.stringify({
-    n: document.getElementById('p-name').value.trim(),
-    d: document.getElementById('p-dob').value
-  }));
-  loadProfile(); closeModal();
+  localStorage.setItem('prof', JSON.stringify({ n: document.getElementById('p-name').value.trim(), d: document.getElementById('p-dob').value }));
+  loadProfile(); closeModal(); showToast('Profil güncellendi');
 }
 function loadProfile() {
   const p = JSON.parse(localStorage.getItem('prof')) || {};
   if (p.n) document.getElementById('app-title').textContent = `${p.n} Takip`;
   if (p.d) {
     const days = Math.max(0, Math.floor((Date.now() - new Date(p.d).getTime()) / 86400000));
-    document.getElementById('app-subtitle').textContent = `${days} Günlük (${Math.floor(days / 7)}. Hafta)`;
+    document.getElementById('app-sub').textContent = `${days} Günlük (${Math.floor(days / 7)}. Hafta)`;
   }
 }
 function copyReport() {
   const bugun = new Date().toLocaleDateString('tr-TR');
   const gr = (JSON.parse(localStorage.getItem('gr')) || [])[0];
-  const txt = `🩺 Günlük Bebek Özeti (${bugun})\n` +
-    `🍼 Beslenme: ${document.getElementById('k-bes').textContent}\n` +
-    `😴 Uyku: ${document.getElementById('k-uyk').textContent}\n` +
-    `🧷 Bez: ${document.getElementById('k-bez').textContent}` +
-    (gr ? `\n📏 Son Ölçüm (${gr.t}): ${gr.k} kg, ${gr.b} cm` : '');
-  navigator.clipboard.writeText(txt).then(() => alert('Doktor özeti kopyalandı!'));
+  const txt = `🩺 Günlük Bebek Özeti (${bugun})\nBeslenme: ${document.getElementById('k-bes').textContent} | Uyku: ${document.getElementById('k-uyk').textContent} | Bez: ${document.getElementById('k-bez').textContent}` + (gr ? `\nSon Ölçüm: ${gr.k} kg, ${gr.b} cm` : '');
+  navigator.clipboard.writeText(txt).then(() => showToast('Doktor özeti panoya kopyalandı'));
 }
 function exportData() {
-  const blob = new Blob([JSON.stringify({
-    prof: localStorage.getItem('prof'),
-    bebek: localStorage.getItem('bebek'),
-    anne: localStorage.getItem('anne'),
-    gr: localStorage.getItem('gr'),
-    asi: localStorage.getItem('asi')
-  }, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `anne-bebek-yedek-${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
+  const blob = new Blob([JSON.stringify({ prof: localStorage.getItem('prof'), bebek: localStorage.getItem('bebek'), anne: localStorage.getItem('anne'), gr: localStorage.getItem('gr'), asi: localStorage.getItem('asi') }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `anne-bebek-yedek-${new Date().toISOString().slice(0, 10)}.json`; a.click();
 }
 
 loadProfile(); render(); renderGrowth(); renderVaccines();
