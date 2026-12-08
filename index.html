@@ -3,21 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Lohusa & Bebek Bakım</title>
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Lohusa & Bebek Bakım Asistanı</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #fdfbf9;
+            --bg: #f8fafc;
             --card: #ffffff;
-            --text: #18181b;
-            --muted: #71717a;
-            --border: #f4f4f5;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
             --baby: #0284c7;
             --baby-bg: #e0f2fe;
             --mom: #e11d48;
             --mom-bg: #ffe4e6;
-            --accent: #f59e0b;
-            --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.06);
+            --ok: #16a34a;
+            --ok-bg: #dcfce7;
+            --warn: #d97706;
+            --warn-bg: #fef3c7;
+            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -26,14 +31,14 @@
             font-family: 'Inter', -apple-system, sans-serif;
             background: var(--bg);
             color: var(--text);
-            padding-bottom: 95px;
+            padding-bottom: 100px;
             min-height: 100vh;
         }
 
         .app-shell {
-            max-width: 480px;
+            max-width: 500px;
             margin: 0 auto;
-            padding: 20px 16px;
+            padding: 18px 16px;
         }
 
         /* Üst Başlık */
@@ -41,34 +46,48 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 22px;
+            margin-bottom: 16px;
         }
-        .top-bar h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; }
-        .top-bar p { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
-        .date-pill {
+        .top-bar h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; }
+        .top-bar p { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+        .profile-btn {
             background: var(--card);
             border: 1px solid var(--border);
-            padding: 6px 12px;
+            padding: 7px 12px;
             border-radius: 99px;
             font-size: 0.75rem;
-            font-weight: 600;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
         }
 
-        /* Sekme Görünümleri */
-        .view { display: none; animation: slideUp 0.25s ease; }
-        .view.active { display: block; }
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        /* Durum Uyarı Bandı */
+        .alert-banner {
+            background: var(--baby-bg);
+            color: var(--baby);
+            padding: 12px 14px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
         }
+        .alert-banner.warn { background: var(--warn-bg); color: var(--warn); }
+
+        /* Sekme Görünümleri */
+        .view { display: none; animation: fadeIn 0.2s ease; }
+        .view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
         /* Özet Kartları */
         .hero-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 10px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
         .hero-box {
             background: var(--card);
@@ -79,396 +98,50 @@
             border: 1px solid var(--border);
         }
         .hero-box .icon {
-            width: 36px; height: 36px;
-            border-radius: 12px;
+            width: 34px; height: 34px;
+            border-radius: 10px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             margin-bottom: 6px;
             background: var(--baby-bg);
         }
         .hero-box.mom .icon { background: var(--mom-bg); }
-        .hero-box strong { display: block; font-size: 1.2rem; font-weight: 800; }
-        .hero-box span { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+        .hero-box strong { display: block; font-size: 1.15rem; font-weight: 800; }
+        .hero-box span { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
 
         /* Kronometre Kartı */
         .timer-card {
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             color: white;
-            border-radius: 24px;
-            padding: 20px;
-            margin-bottom: 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 16px 32px -10px rgba(15, 23, 42, 0.35);
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.3);
         }
-        .timer-label { font-size: 0.75rem; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
-        .timer-clock { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+        .timer-top { display: flex; justify-content: space-between; align-items: center; }
+        .timer-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+        .t-mode {
+            background: rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.8);
+            border: none;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .t-mode.active { background: #38bdf8; color: #0f172a; }
+        .timer-clock { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
         .timer-actions { display: flex; gap: 8px; }
         .t-btn {
             border: none;
-            padding: 10px 16px;
-            border-radius: 14px;
+            padding: 10px 14px;
+            border-radius: 12px;
             font-weight: 700;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             cursor: pointer;
-            transition: transform 0.1s;
         }
-        .t-btn:active { transform: scale(0.95); }
         .t-start { background: #38bdf8; color: #0f172a; }
         .t-save { background: #22c55e; color: white; display: none; }
-
-        /* Form Kartı */
-        .panel {
-            background: var(--card);
-            border-radius: 24px;
-            padding: 18px;
-            margin-bottom: 18px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-        }
-        .panel-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-
-        .pill-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
-        .pill-row::-webkit-scrollbar { display: none; }
-        .pill {
-            flex-shrink: 0;
-            padding: 8px 14px;
-            border-radius: 12px;
-            border: 1.5px solid var(--border);
-            background: var(--bg);
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--muted);
-            cursor: pointer;
-        }
-        .pill.active { background: var(--baby-bg); border-color: var(--baby); color: var(--baby); }
-        .pill.mom-pill.active { background: var(--mom-bg); border-color: var(--mom); color: var(--mom); }
-
-        .input-row { display: flex; gap: 8px; }
-        input[type="text"] {
-            flex: 1;
-            padding: 12px 14px;
-            border-radius: 14px;
-            border: 1.5px solid var(--border);
-            background: var(--bg);
-            font-family: inherit;
-            font-size: 0.88rem;
-            outline: none;
-        }
-        input[type="text"]:focus { border-color: var(--baby); background: white; }
-        .add-btn {
-            background: var(--baby);
-            color: white;
-            border: none;
-            padding: 0 18px;
-            border-radius: 14px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-        }
-        .add-btn.mom-bg { background: var(--mom); }
-
-        /* Zaman Tüneli Listesi */
-        .log-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border);
-        }
-        .log-item:last-child { border-bottom: none; padding-bottom: 0; }
-        .log-left { display: flex; align-items: center; gap: 12px; }
-        .log-dot {
-            width: 38px; height: 38px;
-            border-radius: 12px;
-            background: var(--baby-bg);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1rem;
-        }
-        .log-dot.mom { background: var(--mom-bg); }
-        .log-title { font-size: 0.88rem; font-weight: 700; }
-        .log-sub { font-size: 0.76rem; color: var(--muted); }
-        .del-btn {
-            background: none; border: none; color: #a1a1aa; font-size: 1rem; cursor: pointer; padding: 6px;
-        }
-
-        /* Aşı Kartları */
-        .vac-card {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px;
-            border-radius: 16px;
-            background: var(--bg);
-            margin-bottom: 10px;
-            cursor: pointer;
-            border: 1.5px solid transparent;
-            transition: all 0.2s;
-        }
-        .vac-card.checked {
-            background: #f0fdf4;
-            border-color: #bbf7d0;
-            color: #166534;
-        }
-        .vac-card input { width: 18px; height: 18px; accent-color: #16a34a; }
-        .vac-info strong { display: block; font-size: 0.86rem; }
-        .vac-info span { font-size: 0.74rem; color: var(--muted); }
-
-        /* Alt Sabit Menü (Bottom Nav) */
-        .bottom-nav {
-            position: fixed;
-            bottom: 14px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 32px);
-            max-width: 448px;
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(228, 228, 231, 0.8);
-            border-radius: 22px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            padding: 6px;
-            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
-            z-index: 100;
-        }
-        .nav-btn {
-            background: none;
-            border: none;
-            padding: 8px 4px;
-            border-radius: 16px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            font-family: inherit;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--muted);
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .nav-btn span.ico { font-size: 1.2rem; }
-        .nav-btn.active { background: var(--text); color: white; }
-    </style>
-</head>
-<body>
-    <div class="app-shell">
-        <div class="top-bar">
-            <div>
-                <h1>Anne & Bebek</h1>
-                <p>Lohusa ve Yenidoğan Asistanı</p>
-            </div>
-            <div class="date-pill" id="today-badge">Bugün</div>
-        </div>
-
-        <!-- BEBEK SEKMESİ -->
-        <div id="view-bebek" class="view active">
-            <div class="hero-grid">
-                <div class="hero-box">
-                    <div class="icon">🍼</div>
-                    <strong id="cnt-beslenme">0</strong>
-                    <span>Beslenme</span>
-                </div>
-                <div class="hero-box">
-                    <div class="icon">😴</div>
-                    <strong id="cnt-uyku">0</strong>
-                    <span>Uyku</span>
-                </div>
-                <div class="hero-box">
-                    <div class="icon">🧷</div>
-                    <strong id="cnt-bez">0</strong>
-                    <span>Bez</span>
-                </div>
-            </div>
-
-            <div class="timer-card">
-                <div>
-                    <div class="timer-label" id="timer-mode">Emzirme / Uyku Sayacı</div>
-                    <div class="timer-clock" id="timer-display">00:00</div>
-                </div>
-                <div class="timer-actions">
-                    <button class="t-btn t-start" id="timer-toggle" onclick="toggleTimer()">Başlat</button>
-                    <button class="t-btn t-save" id="timer-save" onclick="saveTimer()">Kaydet</button>
-                </div>
-            </div>
-
-            <div class="panel">
-                <div class="panel-title">Hızlı Kayıt Ekle</div>
-                <div class="pill-row" id="bebek-pills">
-                    <button class="pill active" onclick="pickPill('bebek', 'Beslenme', '🍼', this)">🍼 Beslenme</button>
-                    <button class="pill" onclick="pickPill('bebek', 'Uyku', '😴', this)">😴 Uyku</button>
-                    <button class="pill" onclick="pickPill('bebek', 'Bez Değişimi', '🧷', this)">🧷 Bez</button>
-                    <button class="pill" onclick="pickPill('bebek', 'Büyüme Ölçümü', '📏', this)">📏 Boy/Kilo</button>
-                </div>
-                <div class="input-row">
-                    <input type="text" id="bebek-not" placeholder="Not ekle (Sağ göğüs, 60ml...)">
-                    <button class="add-btn" onclick="addEntry('bebek')">Ekle</button>
-                </div>
-            </div>
-
-            <div class="panel">
-                <div class="panel-title">
-                    <span>Bebek Günlüğü</span>
-                    <span style="font-size:0.75rem; color:var(--muted)" id="bebek-count">0 kayıt</span>
-                </div>
-                <div id="bebek-list"></div>
-            </div>
-        </div>
-
-        <!-- ANNE SEKMESİ -->
-        <div id="view-anne" class="view">
-            <div class="hero-grid" style="grid-template-columns: repeat(2, 1fr);">
-                <div class="hero-box mom">
-                    <div class="icon">💧</div>
-                    <strong id="cnt-su">0 / 12</strong>
-                    <span>Su Tüketimi (Bardak)</span>
-                </div>
-                <div class="hero-box mom">
-                    <div class="icon">💊</div>
-                    <strong id="cnt-ilac">0</strong>
-                    <span>Vitamin & İlaç</span>
-                </div>
-            </div>
-
-            <div class="panel">
-                <div class="panel-title">Lohusa Bakım Kaydı</div>
-                <div class="pill-row" id="anne-pills">
-                    <button class="pill mom-pill active" onclick="pickPill('anne', 'Su Tüketimi (+1 Bardak)', '💧', this)">💧 +1 Bardak Su</button>
-                    <button class="pill mom-pill" onclick="pickPill('anne', 'Vitamin / İlaç', '💊', this)">💊 Vitamin/İlaç</button>
-                    <button class="pill mom-pill" onclick="pickPill('anne', 'Dinlenme / Uyku', '🛌', this)">🛌 Dinlenme</button>
-                    <button class="pill mom-pill" onclick="pickPill('anne', 'Duygu Durumu', '🌸', this)">🌸 Ruh Hali</button>
-                </div>
-                <div class="input-row">
-                    <input type="text" id="anne-not" placeholder="Nasıl hissediyorsun? Not ekle...">
-                    <button class="add-btn mom-bg" onclick="addEntry('anne')">Ekle</button>
-                </div>
-            </div>
-
-            <div class="panel">
-                <div class="panel-title">
-                    <span>Anne Günlüğü</span>
-                    <span style="font-size:0.75rem; color:var(--muted)" id="anne-count">0 kayıt</span>
-                </div>
-                <div id="anne-list"></div>
-            </div>
-        </div>
-
-        <!-- AŞI SEKMESİ -->
-        <div id="view-asi" class="view">
-            <div class="panel">
-                <div class="panel-title">
-                    <span>T.C. Sağlık Bakanlığı Aşı Takvimi</span>
-                    <span style="font-size:0.75rem; color:#16a34a" id="asi-stat">0/6</span>
-                </div>
-                <div id="asi-list"></div>
-            </div>
-        </div>
-    </div>
-
-    <nav class="bottom-nav">
-        <button class="nav-btn active" onclick="switchView('bebek', this)">
-            <span class="ico">👶🏻</span>
-            <span>Bebek</span>
-        </button>
-        <button class="nav-btn" onclick="switchView('anne', this)">
-            <span class="ico">🌸</span>
-            <span>Anne</span>
-        </button>
-        <button class="nav-btn" onclick="switchView('asi', this)">
-            <span class="ico">💉</span>
-            <span>Aşılar</span>
-        </button>
-    </nav>
-
-    <script>
-        const state = {
-            bebek: { tur: 'Beslenme', ikon: '🍼' },
-            anne: { tur: 'Su Tüketimi (+1 Bardak)', ikon: '💧' }
-        };
-
-        const vaccines = [
-            { id: 1, name: "Hepatit B (1. Doz)", time: "Doğumda (Hastanede)" },
-            { id: 2, name: "Hepatit B (2. Doz)", time: "1. Ayın Sonunda" },
-            { id: 3, name: "BCG (Verem) & DaBT-İPA-Hib & KPA", time: "2. Ayın Sonunda" },
-            { id: 4, name: "DaBT-İPA-Hib & KPA (2. Doz)", time: "4. Ayın Sonunda" },
-            { id: 5, name: "Hepatit B & DaBT-İPA-Hib & KPA & OPA", time: "6. Ayın Sonunda" },
-            { id: 6, name: "KKK & Suçiçeği & KPA (Pekiştirme)", time: "12. Ayın Sonunda" }
-        ];
-
-        document.getElementById('today-badge').textContent = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
-
-        function switchView(name, btn) {
-            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('view-' + name).classList.add('active');
-            btn.classList.add('active');
-        }
-
-        function pickPill(cat, tur, ikon, btn) {
-            document.querySelectorAll(`#${cat}-pills .pill`).forEach(p => p.classList.remove('active'));
-            btn.classList.add('active');
-            state[cat] = { tur, ikon };
-        }
-
-        function addEntry(cat, customTur = null, customIkon = null, customNot = null) {
-            const notInput = document.getElementById(`${cat}-not`);
-            const tur = customTur || state[cat].tur;
-            const ikon = customIkon || state[cat].ikon;
-            const not = customNot !== null ? customNot : notInput.value.trim();
-            const now = new Date();
-
-            const list = JSON.parse(localStorage.getItem(cat)) || [];
-            list.unshift({
-                id: Date.now(),
-                tur,
-                ikon,
-                not,
-                gun: now.toLocaleDateString('tr-TR'),
-                saat: now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
-            });
-
-            localStorage.setItem(cat, JSON.stringify(list));
-            if (customNot === null) notInput.value = '';
-            renderAll();
-        }
-
-        function delEntry(cat, id) {
-            const list = (JSON.parse(localStorage.getItem(cat)) || []).filter(i => i.id !== id);
-            localStorage.setItem(cat, JSON.stringify(list));
-            renderAll();
-        }
-
-        function renderAll() {
-            const bugun = new Date().toLocaleDateString('tr-TR');
-            ['bebek', 'anne'].forEach(cat => {
-                const list = JSON.parse(localStorage.getItem(cat)) || [];
-                document.getElementById(`${cat}-count`).textContent = `${list.length} kayıt`;
-                const el = document.getElementById(`${cat}-list`);
-
-                if (!list.length) {
-                    el.innerHTML = `<p style="text-align:center; color:var(--muted); font-size:0.82rem; padding:16px 0;">Henüz kayıt bulunmuyor.</p>`;
-                } else {
-                    el.innerHTML = list.map(i => `
-                        <div class="log-item">
-                            <div class="log-left">
-                                <div class="log-dot ${cat === 'anne' ? 'mom' : ''}">${i.ikon || '📌'}</div>
-                                <div>
-                                    <div class="log-title">${i.tur}</div>
-                                    <div class="log-sub">${i.saat} ${i.not ? '• ' + i.not : ''}</div>
-                                </div>
-                            </div>
-                            <button class="del-btn" onclick="delEntry('${cat}', ${i.id})">✕</button>
-                        </div>
-                    `).join('');
-                }
-            });
-
-            const bToday = (JSON.parse(localStorage.getItem('bebek')) || []).filter(i => i.gun === bugun);
-            const aToday = (JSON.parse(localStorage.getItem('anne')) || []).filter(i => i.gun === bugun);
-
-            document.getElementById('cnt-beslenme').textContent = bToday.filter(i => i.
