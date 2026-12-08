@@ -335,4 +335,632 @@ input:focus { border-color: var(--baby); background: var(--surface); }
   font-size: 1.1rem;
   flex-shrink: 0;
 }
-.log-badge.mom { background: var
+.log-badge.mom { background: var(--mom-soft); }
+.log-name { font-size: 0.86rem; font-weight: 700; }
+.log-meta { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+.del-icon {
+  background: none; border: none; color: var(--muted);
+  width: 30px; height: 30px; border-radius: 10px;
+  cursor: pointer; font-size: 0.9rem;
+}
+.del-icon:hover { background: var(--mom-soft); color: var(--mom); }
+
+/* Water Ring Card (Anne) */
+.water-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ring-wrap { position: relative; width: 78px; height: 78px; flex-shrink: 0; }
+.ring-wrap svg { transform: rotate(-90deg); width: 78px; height: 78px; }
+.ring-bg { fill: none; stroke: var(--surface-2); stroke-width: 8; }
+.ring-prog {
+  fill: none;
+  stroke: #0ea5e9;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 213.6;
+  stroke-dashoffset: 213.6;
+  transition: stroke-dashoffset 0.4s ease;
+}
+.ring-label {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 0.82rem; font-weight: 800;
+}
+.water-info { flex: 1; }
+.water-info h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 3px; }
+.water-info p { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
+
+/* Mood Grid */
+.mood-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+.mood-item {
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 15px;
+  padding: 10px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+.mood-item:active { transform: scale(0.93); border-color: var(--mom); background: var(--mom-soft); }
+.mood-item div { font-size: 1.35rem; }
+.mood-item span { display: block; font-size: 0.65rem; font-weight: 700; color: var(--muted); margin-top: 3px; }
+
+/* Vaccines */
+.vac-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  margin-bottom: 9px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.vac-row.done { background: var(--ok-soft); border-color: var(--ok); }
+.vac-row input { width: 19px; height: 19px; accent-color: var(--ok); }
+.vac-txt strong { display: block; font-size: 0.84rem; }
+.vac-txt span { font-size: 0.72rem; color: var(--muted); }
+
+/* Floating Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 462px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.18);
+  z-index: 100;
+}
+.nav-tab {
+  background: none;
+  border: none;
+  padding: 8px 4px;
+  border-radius: 17px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-tab .n-ico { font-size: 1.15rem; }
+.nav-tab.active { background: var(--text); color: var(--surface); }
+
+/* Modal */
+.modal-bg {
+  position: fixed; inset: 0;
+  background: rgba(9, 13, 22, 0.6);
+  backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center;
+  padding: 16px; z-index: 200;
+}
+.modal-bg.open { display: flex; }
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 20px;
+  width: 100%; max-width: 390px;
+  box-shadow: var(--shadow);
+}
+.sec-btn {
+  width: 100%; padding: 11px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit; font-weight: 700; font-size: 0.8rem;
+  cursor: pointer; margin-top: 8px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="avatar">👶🏻</div>
+      <div>
+        <h1 id="app-title">Anne & Bebek</h1>
+        <p id="app-subtitle">Lohusa ve Yenidoğan Asistanı</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="toggleTheme()" title="Gece/Gündüz Modu" id="theme-btn">🌙</button>
+      <button class="icon-btn" onclick="openModal()" title="Profil & Rapor">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Akıllı Durum Kartı -->
+  <div class="status-card" id="status-card">
+    <div class="status-dot"></div>
+    <div>
+      <div class="status-text" id="status-main">Beslenme takibi hazır</div>
+      <div class="status-sub" id="status-sub">İlk kaydı eklediğinizde geçen süre otomatik hesaplanır.</div>
+    </div>
+  </div>
+
+  <!-- 1. BEBEK SEKMESİ -->
+  <section id="view-bebek" class="view active">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-ico">🍼</div>
+        <strong id="k-bes">0</strong>
+        <span>Beslenme</span>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-ico">😴</div>
+        <strong id="k-uyk">0</strong>
+        <span>Uyku</span>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-ico">🧷</div>
+        <strong id="k-bez">0</strong>
+        <span>Bez</span>
+      </div>
+    </div>
+
+    <!-- Kronometre -->
+    <div class="timer-box">
+      <div class="seg-control">
+        <button class="seg-btn active" onclick="setMode('Emzirme (Sol Göğüs)', '🤱', this)">Sol Göğüs</button>
+        <button class="seg-btn" onclick="setMode('Emzirme (Sağ Göğüs)', '🤱', this)">Sağ Göğüs</button>
+        <button class="seg-btn" onclick="setMode('Uyku Süresi', '😴', this)">Uyku</button>
+      </div>
+      <div class="timer-main">
+        <div>
+          <div class="timer-digits" id="clock">00:00</div>
+          <div class="timer-hint" id="timer-hint">Sol Göğüs seçili</div>
+        </div>
+        <div class="timer-btns">
+          <button class="t-action t-play" id="t-play" onclick="toggleTimer()">Başlat</button>
+          <button class="t-action t-done" id="t-done" onclick="saveTimer()">Kaydet</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hızlı Kayıt -->
+    <div class="card">
+      <div class="card-head"><h2>Hızlı Kayıt</h2></div>
+      <div class="quick-grid" id="b-tiles">
+        <div class="q-tile active" onclick="selectTile('bebek', 'Beslenme', '🍼', this)">
+          <span class="q-ico">🍼</span><span>Beslenme</span>
+        </div>
+        <div class="q-tile" onclick="selectTile('bebek', 'Uyku', '😴', this)">
+          <span class="q-ico">😴</span><span>Uyku</span>
+        </div>
+        <div class="q-tile" onclick="selectTile('bebek', 'Bez Değişimi', '🧷', this)">
+          <span class="q-ico">🧷</span><span>Bez</span>
+        </div>
+        <div class="q-tile" onclick="selectTile('bebek', 'Vitamin / İlaç', '💧', this)">
+          <span class="q-ico">💧</span><span>D Vitamini</span>
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <button class="preset" onclick="quickAdd('bebek', 'Beslenme (Mama)', '🍼', '60 ml Mama')">+ 60ml Mama</button>
+        <button class="preset" onclick="quickAdd('bebek', 'Beslenme (Mama)', '🍼', '90 ml Mama')">+ 90ml Mama</button>
+        <button class="preset" onclick="quickAdd('bebek', 'Islak Bez', '💧', 'İdrarlı bez')">+ Islak Bez</button>
+        <button class="preset" onclick="quickAdd('bebek', 'Kirli Bez', '🧷', 'Kaka + İdrar')">+ Kirli Bez</button>
+        <button class="preset" onclick="quickAdd('bebek', 'D Vitamini', '☀️', '3 Damla D3')">+ D3 Damla</button>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="b-note" placeholder="Özel not (Örn: Gazı çıkarıldı, 36.7°C)...">
+        <button class="primary-btn" onclick="addEntry('bebek')">Ekle</button>
+      </div>
+    </div>
+
+    <!-- Günlük Liste -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Bebek Günlüğü</h2>
+        <span style="font-size:0.75rem; color:var(--muted); font-weight:700;" id="b-total">0 kayıt</span>
+      </div>
+      <div class="filter-bar">
+        <button class="f-pill active" onclick="setFilter('all', this)">Tümü</button>
+        <button class="f-pill" onclick="setFilter('Beslenme', this)">Beslenme</button>
+        <button class="f-pill" onclick="setFilter('Uyku', this)">Uyku</button>
+        <button class="f-pill" onclick="setFilter('Bez', this)">Bez</button>
+      </div>
+      <div id="b-list"></div>
+    </div>
+  </section>
+
+  <!-- 2. ANNE SEKMESİ -->
+  <section id="view-anne" class="view">
+    <div class="card water-hero">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 80 80">
+          <circle class="ring-bg" cx="40" cy="40" r="34"></circle>
+          <circle class="ring-prog" id="water-ring" cx="40" cy="40" r="34"></circle>
+        </svg>
+        <div class="ring-label" id="water-text">0/12</div>
+      </div>
+      <div class="water-info">
+        <h3>Günlük Su Hedefi (3 Litre)</h3>
+        <p>Emzirme döneminde süt üretimi için düzenli su tüketimi kritiktir.</p>
+        <button class="primary-btn" style="padding:9px 14px; font-size:0.78rem;" onclick="quickAdd('anne', 'Su Tüketimi (+250ml)', '💧', '1 Bardak Su')">+1 Bardak Su İçtim 💧</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Bugün Nasıl Hissediyorsun?</h2></div>
+      <div class="mood-grid">
+        <div class="mood-item" onclick="quickAdd('anne', 'Ruh Hali: Enerjik & İyi', '🥰', 'Lohusa duygu durumu')"><div>🥰</div><span>Harika</span></div>
+        <div class="mood-item" onclick="quickAdd('anne', 'Ruh Hali: Sakin', '😊', 'Lohusa duygu durumu')"><div>😊</div><span>İyi</span></div>
+        <div class="mood-item" onclick="quickAdd('anne', 'Ruh Hali: Yorgun', '😴', 'Uykusuz / Yorgun')"><div>😴</div><span>Yorgun</span></div>
+        <div class="mood-item" onclick="quickAdd('anne', 'Ruh Hali: Hassas', '🥺', 'Duygusal / Hassas')"><div>🥺</div><span>Hassas</span></div>
+        <div class="mood-item" onclick="quickAdd('anne', 'Ruh Hali: Destek Lazım', '😔', 'Zorlayıcı gün')"><div>😔</div><span>Zor</span></div>
+      </div>
+
+      <div class="quick-grid" id="a-tiles">
+        <div class="q-tile mom active" onclick="selectTile('anne', 'Vitamin / İlaç', '💊', this)">
+          <span class="q-ico">💊</span><span>İlaç/Vit.</span>
+        </div>
+        <div class="q-tile mom" onclick="selectTile('anne', 'Dinlenme / Uyku', '🛌', this)">
+          <span class="q-ico">🛌</span><span>Dinlenme</span>
+        </div>
+        <div class="q-tile mom" onclick="selectTile('anne', 'Kegel Egzersizi', '🧘‍♀️', this)">
+          <span class="q-ico">🧘‍♀️</span><span>Kegel</span>
+        </div>
+        <div class="q-tile mom" onclick="selectTile('anne', 'İyileşme Notu', '🩺', this)">
+          <span class="q-ico">🩺</span><span>Kontrol</span>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="a-note" placeholder="Demir ilacı, ağrı durumu veya uyku süresi...">
+        <button class="primary-btn mom" onclick="addEntry('anne')">Ekle</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Anne Günlüğü</h2>
+        <span style="font-size:0.75rem; color:var(--muted); font-weight:700;" id="a-total">0 kayıt</span>
+      </div>
+      <div id="a-list"></div>
+    </div>
+  </section>
+
+  <!-- 3. GELİŞİM SEKMESİ -->
+  <section id="view-gelisim" class="view">
+    <div class="card">
+      <div class="card-head"><h2>📏 Büyüme Ölçümü Ekle</h2></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;">
+        <input type="number" step="0.01" id="g-kilo" placeholder="Kilo (kg)">
+        <input type="number" step="0.1" id="g-boy" placeholder="Boy (cm)">
+        <input type="number" step="0.1" id="g-bas" placeholder="Baş (cm)">
+      </div>
+      <button class="primary-btn" style="width:100%; padding:12px;" onclick="addGrowth()">Ölçümü Kaydet</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Gelişim Geçmişi</h2></div>
+      <div id="g-list"></div>
+    </div>
+  </section>
+
+  <!-- 4. AŞI SEKMESİ -->
+  <section id="view-asi" class="view">
+    <div class="card">
+      <div class="card-head">
+        <h2>T.C. Sağlık Bakanlığı Aşı Takvimi</h2>
+        <span style="font-size:0.78rem; color:var(--ok); font-weight:800;" id="v-stat">0 / 7</span>
+      </div>
+      <div id="v-list"></div>
+    </div>
+  </section>
+</div>
+
+<!-- Profil Modal -->
+<div class="modal-bg" id="modal">
+  <div class="modal-card">
+    <div class="card-head">
+      <h2>Profil & Doktor Raporu</h2>
+      <button onclick="closeModal()" style="border:none; background:none; color:var(--text); font-size:1.1rem; cursor:pointer;">✕</button>
+    </div>
+    <input type="text" id="p-name" placeholder="Bebeğin Adı" style="margin-bottom:8px;">
+    <input type="date" id="p-dob" style="margin-bottom:10px;">
+    <button class="primary-btn" style="width:100%; padding:12px;" onclick="saveProfile()">Profili Kaydet</button>
+    <button class="sec-btn" onclick="copyReport()">📋 Doktor Kontrolü Özetini Kopyala</button>
+    <button class="sec-btn" onclick="exportData()">💾 Yedek İndir (JSON)</button>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-tab active" onclick="switchView('bebek', this)"><span class="n-ico">👶🏻</span><span>Bebek</span></button>
+  <button class="nav-tab" onclick="switchView('anne', this)"><span class="n-ico">🌸</span><span>Anne</span></button>
+  <button class="nav-tab" onclick="switchView('gelisim', this)"><span class="n-ico">📏</span><span>Gelişim</span></button>
+  <button class="nav-tab" onclick="switchView('asi', this)"><span class="n-ico">💉</span><span>Aşılar</span></button>
+</nav>
+
+<script>
+const appState = {
+  bebek: { t: 'Beslenme', i: '🍼' },
+  anne: { t: 'Vitamin / İlaç', i: '💊' },
+  timer: { t: 'Emzirme (Sol Göğüs)', i: '🤱' },
+  filter: 'all'
+};
+
+const vaccines = [
+  { id: 1, n: "Hepatit B (1. Doz)", t: "Doğumda (Hastanede)" },
+  { id: 2, n: "Hepatit B (2. Doz)", t: "1. Ayın Sonunda" },
+  { id: 3, n: "BCG (Verem) & DaBT-İPA-Hib & KPA", t: "2. Ayın Sonunda" },
+  { id: 4, n: "DaBT-İPA-Hib & KPA (2. Doz)", t: "4. Ayın Sonunda" },
+  { id: 5, n: "Hepatit B & DaBT-İPA-Hib & KPA & OPA", t: "6. Ayın Sonunda" },
+  { id: 6, n: "KPA (Pekiştirme Dozu)", t: "9. Ayın Sonunda" },
+  { id: 7, n: "KKK & Suçiçeği", t: "12. Ayın Sonunda" }
+];
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  document.getElementById('theme-btn').textContent = next === 'dark' ? '☀️' : '🌙';
+}
+if (localStorage.getItem('theme') === 'dark') toggleTheme();
+
+function switchView(id, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function selectTile(cat, t, i, el) {
+  document.querySelectorAll(`#${cat[0]}-tiles .q-tile`).forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  appState[cat] = { t, i };
+}
+
+function setFilter(f, btn) {
+  appState.filter = f;
+  document.querySelectorAll('.f-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function quickAdd(cat, t, i, n) {
+  saveEntry(cat, t, i, n);
+}
+
+function addEntry(cat) {
+  const inp = document.getElementById(cat[0] + '-note');
+  saveEntry(cat, appState[cat].t, appState[cat].i, inp.value.trim());
+  inp.value = '';
+}
+
+function saveEntry(cat, t, i, n) {
+  const now = new Date();
+  const list = JSON.parse(localStorage.getItem(cat)) || [];
+  list.unshift({
+    id: Date.now(),
+    ts: now.getTime(),
+    t, i, n,
+    g: now.toLocaleDateString('tr-TR'),
+    s: now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
+  });
+  localStorage.setItem(cat, JSON.stringify(list));
+  render();
+}
+
+function delEntry(cat, id) {
+  const list = (JSON.parse(localStorage.getItem(cat)) || []).filter(x => x.id !== id);
+  localStorage.setItem(cat, JSON.stringify(list));
+  render();
+}
+
+function render() {
+  const bugun = new Date().toLocaleDateString('tr-TR');
+  const bl = JSON.parse(localStorage.getItem('bebek')) || [];
+  const al = JSON.parse(localStorage.getItem('anne')) || [];
+
+  // Akıllı durum çubuğu
+  const lf = bl.find(x => x.t.includes('Beslenme') || x.t.includes('Emzirme'));
+  const sc = document.getElementById('status-card');
+  if (lf && lf.ts) {
+    const mins = Math.floor((Date.now() - lf.ts) / 60000);
+    const h = Math.floor(mins / 60), m = mins % 60;
+    const str = h > 0 ? `${h} saat ${m} dakika` : `${m} dakika`;
+    document.getElementById('status-main').textContent = `Son beslenme: ${str} önce`;
+    document.getElementById('status-sub').textContent = `${lf.t} • Saat ${lf.s}`;
+    sc.classList.toggle('warn', mins >= 180);
+  }
+
+  // Bebek listesi (filtreli)
+  document.getElementById('b-total').textContent = `${bl.length} kayıt`;
+  const filteredB = appState.filter === 'all' ? bl : bl.filter(x => x.t.includes(appState.filter));
+  document.getElementById('b-list').innerHTML = filteredB.length
+    ? filteredB.slice(0, 30).map(x => `
+      <div class="log-row">
+        <div class="log-left">
+          <div class="log-badge">${x.i || '📌'}</div>
+          <div>
+            <div class="log-name">${x.t}</div>
+            <div class="log-meta">${x.g === bugun ? 'Bugün' : x.g} • ${x.s}${x.n ? ' — ' + x.n : ''}</div>
+          </div>
+        </div>
+        <button class="del-icon" onclick="delEntry('bebek', ${x.id})">✕</button>
+      </div>`).join('')
+    : '<p style="text-align:center;color:var(--muted);font-size:0.8rem;padding:14px 0;">Bu kategoride kayıt yok.</p>';
+
+  // Anne listesi
+  document.getElementById('a-total').textContent = `${al.length} kayıt`;
+  document.getElementById('a-list').innerHTML = al.length
+    ? al.slice(0, 30).map(x => `
+      <div class="log-row">
+        <div class="log-left">
+          <div class="log-badge mom">${x.i || '🌸'}</div>
+          <div>
+            <div class="log-name">${x.t}</div>
+            <div class="log-meta">${x.g === bugun ? 'Bugün' : x.g} • ${x.s}${x.n ? ' — ' + x.n : ''}</div>
+          </div>
+        </div>
+        <button class="del-icon" onclick="delEntry('anne', ${x.id})">✕</button>
+      </div>`).join('')
+    : '<p style="text-align:center;color:var(--muted);font-size:0.8rem;padding:14px 0;">Henüz kayıt eklenmedi.</p>';
+
+  // Sayaçlar & Su Halkası
+  const bt = bl.filter(x => x.g === bugun);
+  const at = al.filter(x => x.g === bugun);
+  document.getElementById('k-bes').textContent = bt.filter(x => x.t.includes('Beslenme') || x.t.includes('Emzirme')).length;
+  document.getElementById('k-uyk').textContent = bt.filter(x => x.t.includes('Uyku')).length;
+  document.getElementById('k-bez').textContent = bt.filter(x => x.t.includes('Bez')).length;
+
+  const su = at.filter(x => x.t.includes('Su')).length;
+  document.getElementById('water-text').textContent = `${su}/12`;
+  const offset = 213.6 - (Math.min(12, su) / 12) * 213.6;
+  document.getElementById('water-ring').style.strokeDashoffset = offset;
+}
+
+// Kronometre
+let tInt = null, sec = 0;
+function setMode(t, i, btn) {
+  document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  appState.timer = { t, i };
+  document.getElementById('timer-hint').textContent = `${btn.textContent} seçili`;
+}
+function toggleTimer() {
+  const play = document.getElementById('t-play'), done = document.getElementById('t-done');
+  if (tInt) {
+    clearInterval(tInt); tInt = null;
+    play.textContent = 'Devam';
+  } else {
+    done.style.display = 'inline-block';
+    play.textContent = 'Duraklat';
+    tInt = setInterval(() => {
+      sec++;
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      document.getElementById('clock').textContent = `${m}:${s}`;
+    }, 1000);
+  }
+}
+function saveTimer() {
+  clearInterval(tInt); tInt = null;
+  const dk = Math.max(1, Math.round(sec / 60));
+  saveEntry('bebek', appState.timer.t, appState.timer.i, `Süre: ${dk} dk`);
+  sec = 0;
+  document.getElementById('clock').textContent = '00:00';
+  document.getElementById('t-play').textContent = 'Başlat';
+  document.getElementById('t-done').style.display = 'none';
+}
+
+// Gelişim
+function addGrowth() {
+  const k = document.getElementById('g-kilo').value;
+  const b = document.getElementById('g-boy').value;
+  const bs = document.getElementById('g-bas').value;
+  if (!k && !b && !bs) return;
+  const l = JSON.parse(localStorage.getItem('gr')) || [];
+  l.unshift({ t: new Date().toLocaleDateString('tr-TR'), k: k || '-', b: b || '-', bs: bs || '-' });
+  localStorage.setItem('gr', JSON.stringify(l));
+  document.getElementById('g-kilo').value = '';
+  document.getElementById('g-boy').value = '';
+  document.getElementById('g-bas').value = '';
+  renderGrowth();
+}
+function renderGrowth() {
+  const l = JSON.parse(localStorage.getItem('gr')) || [];
+  document.getElementById('g-list').innerHTML = l.length
+    ? l.map(x => `
+      <div class="log-row">
+        <div class="log-left">
+          <div class="log-badge">📏</div>
+          <div>
+            <div class="log-name">${x.k} kg • ${x.b} cm • Baş: ${x.bs} cm</div>
+            <div class="log-meta">Ölçüm Tarihi: ${x.t}</div>
+          </div>
+        </div>
+      </div>`).join('')
+    : '<p style="text-align:center;color:var(--muted);font-size:0.8rem;padding:14px 0;">Henüz ölçüm girilmedi.</p>';
+}
+
+// Aşılar
+function renderVaccines() {
+  const m = JSON.parse(localStorage.getItem('asi')) || {};
+  let c = 0;
+  document.getElementById('v-list').innerHTML = vaccines.map(v => {
+    const d = !!m[v.id]; if (d) c++;
+    return `<label class="vac-row ${d ? 'done' : ''}">
+      <input type="checkbox" ${d ? 'checked' : ''} onchange="togVac(${v.id}, this.checked)">
+      <div class="vac-txt"><strong>${v.n}</strong><span>${v.t}</span></div>
+    </label>`;
+  }).join('');
+  document.getElementById('v-stat').textContent = `${c} / ${vaccines.length}`;
+}
+function togVac(id, val) {
+  const m = JSON.parse(localStorage.getItem('asi')) || {};
+  m[id] = val;
+  localStorage.setItem('asi', JSON.stringify(m));
+  renderVaccines();
+}
+
+// Profil & Rapor
+function openModal() {
+  const p = JSON.parse(localStorage.getItem('prof')) || {};
+  document.getElementById('p-name').value = p.n || '';
+  document.getElementById('p-dob').value = p.d || '';
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function saveProfile() {
+  localStorage.setItem('prof', JSON.stringify({
+    n: document.getElementById('p-name').value.trim(),
+    d: document.getElementById('p-dob').value
+  }));
+  loadProfile(); closeModal();
+}
+function loadProfile() {
+  const p = JSON.parse(localStorage.getItem('prof')) || {};
+  if (p.n) document.getElementById('app-title').textContent = `${p.n} Takip`;
+  if (p.d) {
+    const days = Math.max(0, Math.floor((Date.now() - new Date(p.d).getTime()) / 86400000));
+    document.getElementById('app-subtitle').textContent = `${days} Günlük (${Math.floor(days / 7)}. Hafta)`;
+  }
+}
+function copyReport() {
+  const bugun = new Date().toLocaleDateString('tr-TR');
+  const gr = (JSON.parse(localStorage.getItem('gr')) || [])[0];
+  const txt = `🩺 Günlük Bebek Özeti (${bugun})\n` +
+    `🍼 Beslenme: ${document.getElementById('k-bes').textContent}\n` +
+    `😴 Uyku: ${document.getElementById('k-uyk').textContent}\n` +
+    `🧷 Bez: ${document.getElementById('k-bez').textContent}` +
+    (gr ? `\n📏 Son Ölçüm (${gr.t}): ${gr.k} kg, ${gr.b} cm` : '');
+  navigator.clipboard.writeText(txt).then(() => alert('Doktor özeti kopyalandı!'));
+}
+function exportData() {
+  const blob = new Blob([JSON.stringify({
+    prof: localStorage.getItem('prof'),
+    bebek: localStorage.getItem('bebek'),
+    anne: localStorage.getItem('anne'),
+    gr: localStorage.getItem('gr'),
+    asi: localStorage.getItem('asi')
+  }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `anne-bebek-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+}
+
+loadProfile(); render(); renderGrowth(); renderVaccines();
+</script>
+</body>
+</html>
